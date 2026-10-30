@@ -1,0 +1,18 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}Scenario 9b – Create and update plan MVP – {{ serviceName }}{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Scenario 9 – Create and update plan 2024</h1>
+      <p>This represents the state of the Prototype in 2024</p>
+      <p class="govuk-body">Choose a prototype to explore.</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a class="govuk-link" href="{{ scenarioBasePath }}/create/plan-overview">Create plan prototype</a></li>
+        <li><a class="govuk-link" href="{{ scenarioBasePath }}/update/plan-overview">Update plan prototype (uses goals created in the create plan prototype)</a></li>
+        <li><a class="govuk-link" href="{{ scenarioBasePath }}/update/create-data">Clear data and use the update plan prototype with placeholder goals</a></li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}

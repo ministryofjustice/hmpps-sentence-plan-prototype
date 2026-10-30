@@ -11,17 +11,17 @@
 
     {% include "../includes/profile-banner.html" %}
 
-     <a href="/splan6/plan-overview" class="govuk-back-link">Back</a> 
+     <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a> 
 
   <div class="govuk-grid-row">
   </br>
 
     <div class="govuk-grid-column-two-thirds">
       <h1 class="govuk-heading-l">
-        Does Sam agree to this plan?
+        Does {{ popFirstName }} agree to this plan?
       </h1>
 
-      <form class="form" action="/splan6/agreed-plan" method="post">
+      <form class="form" action="{{ scenarioBasePath }}/agreed-plan" method="post">
 
         
         
@@ -61,23 +61,23 @@
             }
           },
           hint: {
-            text: "Sam must answer this question, or you must record why Sam could not."
+            text: (popFirstName ~ " must answer this question, or you must record why " ~ popFirstName ~ " could not.")
           },
           items: [
             {
               value: "email",
-              text: "Yes, Sam agrees"
+              text: ("Yes, " ~ popFirstName ~ " agrees")
             },
             {
               value: "phone",
-              text: "No, Sam does not agree",
+              text: ("No, " ~ popFirstName ~ " does not agree"),
               conditional: {
                 html: phoneHtml
               }
             },
             {
               value: "no-answer",
-              text: "Sam could not answer this question",
+              text: (popFirstName ~ " could not answer this question"),
               conditional: {
                 html: noanswerHtml
               }
@@ -98,7 +98,7 @@
         }) }}
 
         <p class="govuk-body">
-          <a href="plan-overview" class="govuk-link govuk-link--no-visited-state">Change goals</a>
+          <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-link govuk-link--no-visited-state">Change goals</a>
         </p>
       </form>
 

@@ -1,5 +1,5 @@
 
-{% extends "layouts/main.html" %} {% block pageTitle %} About Sam –
+{% extends "layouts/main.html" %} {% block pageTitle %} About {{ popFirstName }} –
 {{ serviceName }} – GOV.UK Prototype Kit {% endblock %} 
 
 
@@ -17,7 +17,7 @@
           <a href="#" id="print-button" class="govuk-link govuk-link--no-visited-state app-link-print govuk-!-display-none-print">Print</a>
             <ul class="govuk-list govuk-!-margin-bottom-0">
                 <li class="govuk-body govuk-!-font-size-19" style="padding-top: 5px;">
-                    <strong>Sam Smith</strong>
+                    <strong>{{ popName }}</strong>
                 </li>
                 <li style="padding-top: 8px;">CRN: Z804100</li>
                 <li style="padding-top: 8px;">PNC: 2017/123400000H</li>
@@ -27,8 +27,8 @@
         </div>
     
         <div class="header-container govuk-!-display-none-print" style="display: flex;  justify-content: space-between; padding-top: 20px;">
-            <h1 class="govuk-heading-l govuk-!-margin-bottom-0">About Sam</h1>
-            <form class="form" action="/MVP-update/create-goal" method="get">
+            <h1 class="govuk-heading-l govuk-!-margin-bottom-0">About {{ popFirstName }}</h1>
+            <form class="form" action="{{ scenarioBasePath }}/create-goal" method="get">
               <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">
                 Create goal
               </button>
@@ -82,17 +82,17 @@
                 
             <div class="ror">
                 <h3 class="govuk-heading-s">This area is linked to risk of reoffending</h3>
-                <p class="govuk-body">Sam does not perceive herself to be reckless or a risk-taker, stating that she did not believe that the alcohol she had consumed the previous evening would cause her to be over the limit feeling like ‘everyone does it’ in relation to driving home the next day. She described just being focused on the opportunity to do some outstanding household chores before her children came home. However, Sam accepts that she consumed the quantity of alcohol that she did and that she is responsible for her own actions. </p>
-                <p class="govuk-body">Sam has now experienced two occasions in which her judgement and decision making has been impaired as a result of alcohol use. Additionally, when discussing the lead up to both the incidents Sam has been able to reflect that the circumstances preceding those nights were both stressful and overwhelming for her; therefore, using alcohol as a form of escapism. Sam is still in shock about the potential consequences her actions may have on her career, family and social services involvement however feels this is just a one off that won’t happen again.</p>
-                <p class="govuk-body">Sam needs to understand how dealing with her problems is linked to her alcohol use and then recognising the consequences of her actions and behaviour once she has consumed alcohol to an unacceptable level. Her attitude towards how she behaves needs to be also explored further to also help reduce her risk of re offending whilst she justifies her behaviour by stating ‘everyone does it’.</p>
+                <p class="govuk-body">{{ popFirstName }} does not perceive herself to be reckless or a risk-taker, stating that she did not believe that the alcohol she had consumed the previous evening would cause her to be over the limit feeling like ‘everyone does it’ in relation to driving home the next day. She described just being focused on the opportunity to do some outstanding household chores before her children came home. However, {{ popFirstName }} accepts that she consumed the quantity of alcohol that she did and that she is responsible for her own actions. </p>
+                <p class="govuk-body">{{ popFirstName }} has now experienced two occasions in which her judgement and decision making has been impaired as a result of alcohol use. Additionally, when discussing the lead up to both the incidents {{ popFirstName }} has been able to reflect that the circumstances preceding those nights were both stressful and overwhelming for her; therefore, using alcohol as a form of escapism. {{ popFirstName }} is still in shock about the potential consequences her actions may have on her career, family and social services involvement however feels this is just a one off that won’t happen again.</p>
+                <p class="govuk-body">{{ popFirstName }} needs to understand how dealing with her problems is linked to her alcohol use and then recognising the consequences of her actions and behaviour once she has consumed alcohol to an unacceptable level. Her attitude towards how she behaves needs to be also explored further to also help reduce her risk of re offending whilst she justifies her behaviour by stating ‘everyone does it’.</p>
                 
             <div class="motivation">
                 <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                <p class="govuk-body">Sam wants to make changes but needs help</p>
+                <p class="govuk-body">{{ popFirstName }} wants to make changes but needs help</p>
             </div>
             <div class="strengths">
               <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                <p class="govuk-body">It is positive to see that from our discussions and exploration into the index offence, Sam is open to receiving support or guidance in ensuring she does not repeat this mistake again. Whilst she is not yet sure on what specifically she should work on, she presents as motivated to work with me to explore this further together.</p>
+                <p class="govuk-body">It is positive to see that from our discussions and exploration into the index offence, {{ popFirstName }} is open to receiving support or guidance in ensuring she does not repeat this mistake again. Whilst she is not yet sure on what specifically she should work on, she presents as motivated to work with me to explore this further together.</p>
 
                
 
@@ -142,15 +142,15 @@
             </div>
             <div class="ror">
                 <h3 class="govuk-heading-s">This area is linked to risk of reoffending</h3>
-                <p class="govuk-body">The index offence and a historic conditional discharge are both a result of behaviour where she was under the influence of alcohol. Whilst this may be an indicator of an emerging pattern of behaviour, I do not believe this is an imminent risk and by addressing the underlying triggers to her alcohol use, Sam will be able to reduce her risk of further offending. Sam accepts that the offence would not have happened if she had not been under the influence, or if she had fully understood when safe and legal driving levels resume.</p>
+                <p class="govuk-body">The index offence and a historic conditional discharge are both a result of behaviour where she was under the influence of alcohol. Whilst this may be an indicator of an emerging pattern of behaviour, I do not believe this is an imminent risk and by addressing the underlying triggers to her alcohol use, {{ popFirstName }} will be able to reduce her risk of further offending. {{ popFirstName }} accepts that the offence would not have happened if she had not been under the influence, or if she had fully understood when safe and legal driving levels resume.</p>
             </div>
             <div class="motivation">
                 <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                <p class="govuk-body">Sam is thinking about making changes</p>
+                <p class="govuk-body">{{ popFirstName }} is thinking about making changes</p>
             </div>
             <div class="strengths">
                 <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                <p class="govuk-body"> Sam does not have a daily dependency on alcohol which is evidenced by her lengthy periods of controlled drinking. However, during discussions she reflected in times of stress and when feeling overwhelmed by her problems she has a tendency to binge drink. We discussed her recognition of this problem as positive, suggesting she is in the contemplation stage of change and she was keen to explore what steps she could take to guard against it and have a better understanding of her limits and triggers.</p>
+                <p class="govuk-body"> {{ popFirstName }} does not have a daily dependency on alcohol which is evidenced by her lengthy periods of controlled drinking. However, during discussions she reflected in times of stress and when feeling overwhelmed by her problems she has a tendency to binge drink. We discussed her recognition of this problem as positive, suggesting she is in the contemplation stage of change and she was keen to explore what steps she could take to guard against it and have a better understanding of her limits and triggers.</p>
             </div>
 
             <div class="assessment-score">
@@ -211,16 +211,16 @@
                 </div>
                 <div class="ror">
                     <h3 class="govuk-heading-s">This area is linked to risk of reoffending</h3>
-                    <p>Sam has been honest in sharing her tendency to binge drink, as she feels it relieves pressure as she blows off steam with her friends. She rarely gets time to herself in between the stress of her job and bringing up her children and admits she struggles to cope with stress and doesn’t believe she has good coping strategies. Unfortunately, on this occasion, Sam’s binge drinking to relieve some of the stress has resulted in the index offence and we have started to discuss some of the triggers to her stress which start when she feels she is not coping and begins to believe negative labels of herself. </p>
+                    <p>{{ popFirstName }} has been honest in sharing her tendency to binge drink, as she feels it relieves pressure as she blows off steam with her friends. She rarely gets time to herself in between the stress of her job and bringing up her children and admits she struggles to cope with stress and doesn’t believe she has good coping strategies. Unfortunately, on this occasion, {{ popFirstName }}’s binge drinking to relieve some of the stress has resulted in the index offence and we have started to discuss some of the triggers to her stress which start when she feels she is not coping and begins to believe negative labels of herself. </p>
                     
                 </div>
                 <div class="motivation">
                     <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                    <p class="govuk-body">Sam wants to make changes but needs help</p>
+                    <p class="govuk-body">{{ popFirstName }} wants to make changes but needs help</p>
                 </div>
                 <div class="strengths">
                     <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                    <p>Sam is currently feeling extreme pressure on herself; this is as a result of the shame she is experiencing from the court case, feeling low following her relationship breakdown and job /money woes and the embarrassment on her family from potential social services intervention. We know that Sam struggles to use healthy coping strategies and therefore there is a live risk of alcohol use. However, Sam does have a great support network around her, of both family and friends which during our discussions she has spoken highly of and been appreciative of their help. Her recognition of needing to improve her ability to identify her early warning signs is a strength that we can build upon. </p>
+                    <p>{{ popFirstName }} is currently feeling extreme pressure on herself; this is as a result of the shame she is experiencing from the court case, feeling low following her relationship breakdown and job /money woes and the embarrassment on her family from potential social services intervention. We know that {{ popFirstName }} struggles to use healthy coping strategies and therefore there is a live risk of alcohol use. However, {{ popFirstName }} does have a great support network around her, of both family and friends which during our discussions she has spoken highly of and been appreciative of their help. Her recognition of needing to improve her ability to identify her early warning signs is a strength that we can build upon. </p>
                 </div>
     
                 <div class="assessment-score">
@@ -272,7 +272,7 @@
             </div>
             <div class="strengths">
                 <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                <p>Sam has stable accommodation with her two children in a rented property. She loves where she lives and Sam is really positive in her recognition of the support she receives both from her neighbours and nearby family – both practically and emotionally. This connection and support network in her local community is a real positive for Sam in terms of the area she currently lives in which supports her in building mutual relationships and trust with her neighbours. Sam is motivated to do what she needs to, to ensure she can continue meeting the rent payments to keep her children in their home. Sam has a clear strength where she is able to build relationships with those around her, seek and offer support and the ability to maintain a home for herself and her children.</p>
+                <p>{{ popFirstName }} has stable accommodation with her two children in a rented property. She loves where she lives and {{ popFirstName }} is really positive in her recognition of the support she receives both from her neighbours and nearby family – both practically and emotionally. This connection and support network in her local community is a real positive for {{ popFirstName }} in terms of the area she currently lives in which supports her in building mutual relationships and trust with her neighbours. {{ popFirstName }} is motivated to do what she needs to, to ensure she can continue meeting the rent payments to keep her children in their home. {{ popFirstName }} has a clear strength where she is able to build relationships with those around her, seek and offer support and the ability to maintain a home for herself and her children.</p>
             </div>
 
             <div class="assessment-score">
@@ -317,11 +317,11 @@
             </div>
             <div class="motivation">
                 <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                <p class="govuk-body">Sam is thinking about making changes</p>
+                <p class="govuk-body">{{ popFirstName }} is thinking about making changes</p>
             </div>
             <div class="strengths">
                 <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                <p>Sam has demonstrated a strong work ethic throughout her education and employment years, excelling in her studies and securing a career she has felt passionate about from a young age. Her high paced career in nursing has provided her with an extensive range of skills and compassion. The future of her job is currently uncertain whilst she is suspended under investigation by the Nursing and Midwifery Council, however she continues to appropriately engage and meet with them where required. </p>
+                <p>{{ popFirstName }} has demonstrated a strong work ethic throughout her education and employment years, excelling in her studies and securing a career she has felt passionate about from a young age. Her high paced career in nursing has provided her with an extensive range of skills and compassion. The future of her job is currently uncertain whilst she is suspended under investigation by the Nursing and Midwifery Council, however she continues to appropriately engage and meet with them where required. </p>
             </div>
 
             <div class="assessment-score">
@@ -366,11 +366,11 @@
             </div>
             <div class="motivation">
                 <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                <p class="govuk-body">Sam has already made positive changes and wants to maintain them</p>
+                <p class="govuk-body">{{ popFirstName }} has already made positive changes and wants to maintain them</p>
             </div>
             <div class="strengths">
                 <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                <p>Sam’s employment provides her with a steady and secure income. She has had to develop good budgeting skills since becoming a single mum; however with the price of everything going up, her money doesn’t go as far as it used to. This is coupled with the irregular child maintenance payments from her ex-partner. Sam recognises that this protective factor is potentially at risk, should she lose her employment and has some concerns about paying her fine and court costs.</p>
+                <p>{{ popFirstName }}’s employment provides her with a steady and secure income. She has had to develop good budgeting skills since becoming a single mum; however with the price of everything going up, her money doesn’t go as far as it used to. This is coupled with the irregular child maintenance payments from her ex-partner. {{ popFirstName }} recognises that this protective factor is potentially at risk, should she lose her employment and has some concerns about paying her fine and court costs.</p>
             </div>
 
             <div class="assessment-score">
@@ -415,11 +415,11 @@
               </div>
               <div class="motivation">
                   <h3 class="govuk-heading-s">Motivation to make changes in this area</h3>
-                  <p class="govuk-body">Sam is thinking about making changes</p>
+                  <p class="govuk-body">{{ popFirstName }} is thinking about making changes</p>
               </div>
               <div class="strengths">
                   <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                  <p>Although Sam’s relationship with her ex-partner (Daniel) has recently broken down, she remains in contact with him and this is amicable, Sam is able to understand the needs of her children and her ex-partner remains an active part in their upbringing and has regular contact with the children, including overnight shared responsibility. Sam has a good support network around her in terms of both family and friends. Sam has some interests that she would love to be part of her lifestyle again, such as rugby and general fitness however between her children and work she has limited free time. We have briefly spoken about how she may be able to use her current situation with work as an opportunity to explore local clubs or fitness options to support her wellbeing during this difficult time.</p>
+                  <p>Although {{ popFirstName }}’s relationship with her ex-partner (Daniel) has recently broken down, she remains in contact with him and this is amicable, {{ popFirstName }} is able to understand the needs of her children and her ex-partner remains an active part in their upbringing and has regular contact with the children, including overnight shared responsibility. {{ popFirstName }} has a good support network around her in terms of both family and friends. {{ popFirstName }} has some interests that she would love to be part of her lifestyle again, such as rugby and general fitness however between her children and work she has limited free time. We have briefly spoken about how she may be able to use her current situation with work as an opportunity to explore local clubs or fitness options to support her wellbeing during this difficult time.</p>
               </div>
   
               <div class="assessment-score">
@@ -472,7 +472,7 @@
                 </div>
                 <div class="strengths">
                     <h3 class="govuk-heading-s">There are strengths or protective factors related to this area</h3>
-                    <p>Sam does not use drugs and has never experimented with them, despite others doing so around her whilst she was at university. She is aware of the detrimental impact of drug use after sadly losing a friend; this remains a motivation for her to not touch them.</p>
+                    <p>{{ popFirstName }} does not use drugs and has never experimented with them, despite others doing so around her whilst she was at university. She is aware of the detrimental impact of drug use after sadly losing a friend; this remains a motivation for her to not touch them.</p>
                 </div>
     
                 <div class="assessment-score">

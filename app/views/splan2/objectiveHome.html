@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -185,7 +185,7 @@
    
        <tr class="govuk-table__row">
    
-         <td class="govuk-table__cell"><a class="govuk-link govuk-link--no-visited-state" href="objectiveDone2">{{ data['title'] }}</a></td>
+         <td class="govuk-table__cell"><a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/objectiveDone2">{{ data['title'] }}</a></td>
     
           <td class="govuk-table__cell">
             20 May 2023
@@ -242,11 +242,11 @@
    
    
 <div class="govuk-button-group mt40">
-  <a href="task-main" class="govuk-button" data-module="govuk-button">
+  <a href="{{ scenarioBasePath }}/task-main" class="govuk-button" data-module="govuk-button">
     Finish
   </a>
   
-  <a href="objective1z" class="govuk-button govuk-button--secondary" data-module="govuk-button">
+  <a href="{{ scenarioBasePath }}/objective1z" class="govuk-button govuk-button--secondary" data-module="govuk-button">
     Add another objective
   </a>
 </div>
@@ -265,7 +265,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-<form class="form" action="action1" method="post">
+<form class="form" action="{{ scenarioBasePath }}/action1" method="post">
    
    
    

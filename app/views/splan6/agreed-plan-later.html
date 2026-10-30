@@ -15,7 +15,7 @@
       <div class="profile-banner-plan profileFIlters">
         <ul class="govuk-list govuk-!-margin-bottom-0">
            <li class="govuk-body govuk-!-font-size-19" style="padding-top: 8px;">
-             <strong>Sam Smith</strong>
+             <strong>{{ popName }}</strong>
            </li>
           <li style="padding-top: 8px;">CRN: Z804100</li>
           <li style="padding-top: 8px;">PNC: 2017/123400000H</li>
@@ -23,7 +23,7 @@
         </ul>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 40px;">
-          <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Sam's plan</h1>
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ popFirstName }}'s plan</h1>
           
           
         </div>
@@ -32,16 +32,16 @@
      
 
       <p>
-        Sam agreed to this plan on 27 June 2024.
+        {{ popFirstName }} agreed to this plan on 27 June 2024.
       </p>
 
       <nav class="moj-sub-navigation mb40" aria-label="Sub navigation">
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"  href="agreed-plan">Goals to work on now ({{ GOALS_DATA.length }})</a>
+            <a class="moj-sub-navigation__link"  href="{{ scenarioBasePath }}/agreed-plan">Goals to work on now ({{ GOALS_DATA.length }})</a>
           </li>
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" aria-current="page"  href="agreed-plan-later">Future goals ({{ GOALS_FOR_LATER_DATA.length }})</a>
+            <a class="moj-sub-navigation__link" aria-current="page"  href="{{ scenarioBasePath }}/agreed-plan-later">Future goals ({{ GOALS_FOR_LATER_DATA.length }})</a>
           </li>
         </ul>
       </nav>

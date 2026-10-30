@@ -1,5 +1,5 @@
 
-{% extends "layouts/main.html" %} {% block pageTitle %} Sam's progress –
+{% extends "layouts/main.html" %} {% block pageTitle %} {{ popFirstName }}'s progress –
 {{ serviceName }} – GOV.UK Prototype Kit {% endblock %} 
 
 
@@ -13,10 +13,10 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     {% include "../includes/profile-banner.html" %}
-    <a href="/splan8/plan-overview" class="govuk-back-link">Back</a>
+    <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
 
     
-    <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Confirm Sam has achieved this goal</h1>
+    <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Confirm {{ popFirstName }} has achieved this goal</h1>
     <br>
 
     <div class="govuk-summary-card" id="summary-card-{{ goal.id }}" draggable="true">
@@ -96,7 +96,7 @@
               id: "more-detail",
               rows: "4",
               label: {
-                text: "How has achieving this goal helped Sam? (optional)",
+                text: ("How has achieving this goal helped " ~ popFirstName ~ "? (optional)"),
                 classes: "govuk-label--m"
               }
             }) }}

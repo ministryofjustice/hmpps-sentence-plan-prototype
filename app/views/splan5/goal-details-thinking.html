@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -94,11 +94,11 @@
 
         <ul class="moj-primary-navigation__list">
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link" href="/splan5/index">About John</a>
+            <a class="moj-primary-navigation__link" href="{{ scenarioBasePath }}/index">About John</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"aria-current="page"   href="/splan5/plan-overview">John's plan</a>
+            <a class="moj-primary-navigation__link"aria-current="page"   href="{{ scenarioBasePath }}/plan-overview">John's plan</a>
           </li>
 
 
@@ -143,7 +143,7 @@
 
 
 
-<a href="create-goal" class="govuk-back-link">Back</a>
+<a href="{{ scenarioBasePath }}/create-goal" class="govuk-back-link">Back</a>
 
 
   <div class="govuk-grid-row">
@@ -262,13 +262,13 @@
   </br> -->
       <!-- When achieve goal end -->
 
-      <form class="form" action="/splan5/create-step1-thinking" method="post">
+      <form class="form" action="{{ scenarioBasePath }}/create-step1-thinking" method="post">
         <div class="govuk-button-group">
           <button type="submit" class="govuk-button " data-module="govuk-button">Save and add steps</button>
         </div>
       </form>
 
-      <form class="form" action="/splan5/create-goal-success" method="post">
+      <form class="form" action="{{ scenarioBasePath }}/create-goal-success" method="post">
         <div class="govuk-button-group">
           <button type="submit" class="govuk-button govuk-button--secondary" id="createGoalButton" data-module="govuk-button">Save and create another goal</button>
         </div>

@@ -1,3 +1,54 @@
+.app-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: govuk-spacing(2);
+  margin: 0 0 govuk-spacing(3);
+  padding: 0;
+  list-style: none;
+  @include govuk-font($size: 16);
+
+  @include govuk-media-query($from: tablet) {
+    float: right;
+    margin: 0 0 govuk-spacing(2) govuk-spacing(3);
+  }
+
+  li + li {
+    border-left: 1px solid currentColor;
+    padding-left: govuk-spacing(2);
+  }
+
+  .app-link-print {
+    float: none;
+    padding-top: 0;
+  }
+}
+
+.app-confirmation-form .govuk-radios__conditional:has(> .govuk-form-group--error) {
+  border-left: $govuk-border-width-form-group-error solid $govuk-error-colour;
+
+  > .govuk-form-group--error {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.app-confirmation-history {
+  &__hide {
+    display: none;
+  }
+
+  &[open] {
+    .app-confirmation-history__show {
+      display: none;
+    }
+
+    .app-confirmation-history__hide {
+      display: inline;
+    }
+  }
+}
+
 .plan-header {
     @include govuk-width-container;
 

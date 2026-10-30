@@ -40,7 +40,7 @@
 
 {{ govukBackLink({
   text: "Back",
-  href: "goal-details"
+  href: (scenarioBasePath ~ "/goal-details")
 }) }}
 
       
@@ -48,7 +48,7 @@
       <h1 class="govuk-heading-l">Add steps to John’s goal</h1>
 
 
-      <form class="form" action="/splan5/review-steps-thinking" method="post">
+      <form class="form" action="{{ scenarioBasePath }}/review-steps-thinking" method="post">
 
         <div class="govuk-inset-text">
           <h2 class="govuk-heading-m">

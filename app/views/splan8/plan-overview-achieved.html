@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %}
 
 {% block pageTitle %}
-  Sam's plan – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ popFirstName }}'s plan – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block main %}
@@ -15,7 +15,7 @@
     <div class="profile-banner-plan profileFIlters">
       <ul class="govuk-list govuk-!-margin-bottom-0">
         <li class="govuk-body govuk-!-font-size-19" style="padding-top: 8px;">
-          <strong>Sam Smith</strong>
+          <strong>{{ popName }}</strong>
         </li>
         <li style="padding-top: 8px;">CRN: Z804100</li>
         <li style="padding-top: 8px;">PNC: 2017/123400000H</li>
@@ -23,10 +23,10 @@
       </ul>
 
       <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 40px;">
-        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Sam's plan</h1>
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ popFirstName }}'s plan</h1>
 
         <div class="govuk-button-group govuk-!-margin-bottom-0">
-          <a href="/splan8/create-goal">
+          <a href="{{ scenarioBasePath }}/create-goal">
             <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">
               Create goal
             </button>
@@ -36,22 +36,22 @@
     </div>
 
     <p>
-      Last updated on 1 August 2024 by Alexis Diaz.
+      Last updated on 1 August 2024 by {{ ppName }}.
     </p>
 
     <nav class="moj-sub-navigation mb40" aria-label="Sub navigation">
       <ul class="moj-sub-navigation__list">
         <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link" href="plan-overview">Goals to work on now ({{ ACTIVE_GOALS.length }})</a>
+          <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/plan-overview">Goals to work on now ({{ ACTIVE_GOALS.length }})</a>
         </li>
         <li class="moj-sub-navigation__item">
           <a class="moj-sub-navigation__link" Href="plan-overview-later">Future goals ({{ FUTURE_GOALS.length }}) </a>
         </li>
         <li class="moj-sub-navigation__item">
-          <a class="moj-sub-navigation__link" aria-current="page" href="plan-overview-achieved">Achieved goals ({{ ACHIEVED_GOALS.length }}) </a>
+          <a class="moj-sub-navigation__link" aria-current="page" href="{{ scenarioBasePath }}/plan-overview-achieved">Achieved goals ({{ ACHIEVED_GOALS.length }}) </a>
         </li>
         <li class="moj-sub-navigation__item" style="float: right">
-          <a class="moj-sub-navigation__link" href="plan-overview-removed">Removed goals ({{ REMOVED_GOALS.length }}) </a>
+          <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/plan-overview-removed">Removed goals ({{ REMOVED_GOALS.length }}) </a>
         </li>
       </ul>
     </nav>
@@ -65,7 +65,7 @@
             <h2 class="govuk-summary-card__title card-actions-title">{{ goal.goalObjective }}</h2>
             <ul class="govuk-summary-card__actions">
               <li class="govuk-summary-card__action">
-                <a class="govuk-link govuk-link--no-visited-state" href="/splan8/goal/{{ goal.id }}/update-goal.html">
+                <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-goal">
                   View details<span class="govuk-visually-hidden"> {{ goal.goalObjective }}</span>
                 </a>
               </li>
@@ -106,12 +106,12 @@
               </tbody>
             </table>
             -->
-            <!-- <a class="govuk-link govuk-link--no-visited-state" href="/splan8/goal/{{ goal.id }}/update-goal.html">
+            <!-- <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-goal">
               View details<span class="govuk-visually-hidden"> {{ goal.goalObjective }}</span>
             </a>
             {% else %}
             <strong class="govuk-body govuk-!-font-weight-bold">No steps added</strong>
-            <a class="govuk-link govuk-link--no-visited-state" href="/splan8/goal/{{ goal.id }}/update-goal.html">
+            <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-goal">
               View details<span class="govuk-visually-hidden"> {{ goal.goalObjective }}</span>
             </a> -->
             {% endif %}

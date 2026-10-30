@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -144,7 +144,7 @@
         <nav class="moj-side-navigation mt0" aria-label="Side navigation" style="padding-top: 0;">
           <ul class="moj-side-navigation__list">
             <li class="moj-side-navigation__item">
-              <a href="index" aria-current="location">About Luis</a>
+              <a href="{{ scenarioBasePath }}/index" aria-current="location">About Luis</a>
             </li>
     
             <li class="moj-side-navigation__item moj-side-navigation__item--active">
@@ -152,11 +152,11 @@
             </li>
     
             <li class="moj-side-navigation__item">
-              <a href="objectives">Objectives</a>
+              <a href="{{ scenarioBasePath }}/objectives">Objectives</a>
             </li>
             
             <li class="moj-side-navigation__item">
-              <a href="milestones">Milestones</a>
+              <a href="{{ scenarioBasePath }}/milestones">Milestones</a>
             </li>
           </ul>
         </nav>
@@ -215,7 +215,7 @@
             <div class="moj-timeline__header">
               <h2 class="moj-timeline__title">Luis attended his meeting and arrived on time</h2>
         
-              <p class="moj-timeline__byline">by Alexis Diaz</p>
+              <p class="moj-timeline__byline">by {{ ppName }}</p>
         
             </div>
         

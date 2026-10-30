@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -94,15 +94,15 @@
 
         <ul class="moj-primary-navigation__list">
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link" href="/splan5/index">About John</a>
+            <a class="moj-primary-navigation__link" href="{{ scenarioBasePath }}/index">About John</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"  aria-current="page" href="/splan5/goals-overview">Goals</a>
+            <a class="moj-primary-navigation__link"  aria-current="page" href="{{ scenarioBasePath }}/goals-overview">Goals</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"   href="/splan5/plan-agreed-overview">Plan summary</a>
+            <a class="moj-primary-navigation__link"   href="{{ scenarioBasePath }}/plan-agreed-overview">Plan summary</a>
           </li>
 
 
@@ -156,7 +156,7 @@
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="goals-overview-later">Goals for later (2)</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/goals-overview-later">Goals for later (2)</a>
     </li>
 
   </ul>

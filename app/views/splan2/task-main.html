@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -192,7 +192,7 @@
 
 <li class="app-task-list__item">
   <span class="app-task-list__task-name">
-  <a href="objectiveHome" aria-describedby="objective-status">
+  <a href="{{ scenarioBasePath }}/objectiveHome" aria-describedby="objective-status">
     Manage objectives 
   </a>
 
@@ -207,7 +207,7 @@
 
   <li class="app-task-list__item">
     <span class="app-task-list__task-name">
-    <a href="objective1z" aria-describedby="objective-status">
+    <a href="{{ scenarioBasePath }}/objective1z" aria-describedby="objective-status">
       Add an objective
     </a>
     </span>

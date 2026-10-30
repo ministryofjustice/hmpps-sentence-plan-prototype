@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -157,12 +157,12 @@
 <div class="govuk-grid-column-full">
   
   
-  <div class="backhome"><a href="../index" class="govuk-back-link">Back</a></div>
+  <div class="backhome"><a href="{{ scenarioBasePath }}/index" class="govuk-back-link">Back</a></div>
 
 <h1 class="govuk-heading-l">Objectives
 </h1>
 
-<p><a href="objective1" class="govuk-button">Add an objective</a></p>
+<p><a href="{{ scenarioBasePath }}/objective1" class="govuk-button">Add an objective</a></p>
   
   
 

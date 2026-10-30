@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -155,7 +155,7 @@
   
 
 
-  <form class="form" action="actionQ" method="post">
+  <form class="form" action="{{ scenarioBasePath }}/actionQ" method="post">
 
 
          <h1 class="govuk-heading-l">
@@ -174,7 +174,7 @@
             <div class="card-body">
               <p class="govuk-body mb0">A timeline of events.</p>
               
-             <p class="govuk-body mb10"><a href="objectiveSummary" class="govuk-button govuk-button--secondary mb0">View timeline</a></p>
+             <p class="govuk-body mb10"><a href="{{ scenarioBasePath }}/objectiveSummary" class="govuk-button govuk-button--secondary mb0">View timeline</a></p>
               
                </div>
           </div>
@@ -193,7 +193,7 @@
              <div class="card-body">
                <p class="govuk-body mb0">There are currently no objectives added.</p>
                
-              <p class="govuk-body mb10"><a href="action" class="govuk-button govuk-button--secondary mb0">Add an objective</a></p>
+              <p class="govuk-body mb10"><a href="{{ scenarioBasePath }}/action" class="govuk-button govuk-button--secondary mb0">Add an objective</a></p>
                
                 </div>
            </div>
@@ -217,7 +217,7 @@
        <div class="card-body">
          <p class="govuk-body mb0">A profile of Ibrahima.</p>
          
-        <p class="govuk-body mb10"><a href="objectiveSummary" class="govuk-button govuk-button--secondary mb0">View profile</a></p>
+        <p class="govuk-body mb10"><a href="{{ scenarioBasePath }}/objectiveSummary" class="govuk-button govuk-button--secondary mb0">View profile</a></p>
          
           </div>
      </div>
@@ -236,7 +236,7 @@
          <div class="card-body">
            <p class="govuk-body mb0">There are currently no notes added.</p>
            
-          <p class="govuk-body mb10"><a href="action" class="govuk-button govuk-button--secondary mb0">Add a note</a></p>
+          <p class="govuk-body mb10"><a href="{{ scenarioBasePath }}/action" class="govuk-button govuk-button--secondary mb0">Add a note</a></p>
            
             </div>
        </div>

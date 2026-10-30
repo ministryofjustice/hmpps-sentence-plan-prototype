@@ -37,7 +37,7 @@
 
 
         
-<a href="/splan5/index" class="govuk-back-link">Back</a> 
+<a href="{{ scenarioBasePath }}/index" class="govuk-back-link">Back</a> 
         
 
 <div class="govuk-grid-row">
@@ -50,7 +50,7 @@
       label: 'Side navigation',
       items: [{
         text: 'Accommodation',
-        href: 'create-goal'
+        href: (scenarioBasePath ~ "/create-goal")
       }, {
         text: 'Employment and education',
         href: '#2'
@@ -63,7 +63,7 @@
       },
       {
         text: 'Alcohol use',
-        href:'create-goal-alcohol',
+        href:(scenarioBasePath ~ "/create-goal-alcohol"),
         active: true
       },
       {
@@ -76,7 +76,7 @@
       },
       {
         text: 'Thinking, behaviours and attitudes',
-        href:'create-goal-thinking'
+        href:(scenarioBasePath ~ "/create-goal-thinking")
       }
       ]
     }) }}
@@ -157,7 +157,7 @@
 
 
 
-                <a href="/splan5/goal-details.html" type="submit" class="govuk-button govuk-!-margin-top-6" data-module="govuk-button">
+                <a href="{{ scenarioBasePath }}/goal-details.html" type="submit" class="govuk-button govuk-!-margin-top-6" data-module="govuk-button">
                     Save and continue
                 </a>
 

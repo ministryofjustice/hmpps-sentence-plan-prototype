@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -159,7 +159,7 @@
   
   <div class="backhome"><a href="javascript: history.go(-1)" class="govuk-back-link">Back</a></div>
 
-  <form class="form" action="actionQ" method="post">
+  <form class="form" action="{{ scenarioBasePath }}/actionQ" method="post">
 
 
          <h1 class="govuk-heading-l">Objective summary</h1>
@@ -452,7 +452,7 @@
          </dl>-->
          
          <div class="govuk-button-group mt40">
-           <a href="actionQ" class="govuk-button" data-module="govuk-button">
+           <a href="{{ scenarioBasePath }}/actionQ" class="govuk-button" data-module="govuk-button">
              Save and continue
            </a>
          </div>

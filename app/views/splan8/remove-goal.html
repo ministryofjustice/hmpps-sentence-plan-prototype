@@ -1,5 +1,5 @@
 
-{% extends "layouts/main.html" %} {% block pageTitle %} Sam's progress –
+{% extends "layouts/main.html" %} {% block pageTitle %} {{ popFirstName }}'s progress –
 {{ serviceName }} – GOV.UK Prototype Kit {% endblock %} 
 
 
@@ -13,14 +13,14 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     {% include "../includes/profile-banner.html" %}
-    <a href="/splan8/plan-overview" class="govuk-back-link">Back</a>
+    <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
 
     
     <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Confirm you want to remove this goal</h1>
     <br>
-    <p>Remove a goal if it is no longer relevant to Sam. </p>
+    <p>Remove a goal if it is no longer relevant to {{ popFirstName }}. </p>
 
-     <p> You will still be able to see it in ‘Removed goals’, but Sam will not be expected to achieve it. </p>
+     <p> You will still be able to see it in ‘Removed goals’, but {{ popFirstName }} will not be expected to achieve it. </p>
 
     <div class="govuk-summary-card" id="summary-card-{{ goal.id }}">
       <div class="govuk-summary-card__title-wrapper">

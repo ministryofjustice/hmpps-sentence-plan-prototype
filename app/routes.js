@@ -4,14 +4,42 @@
 //
 
 const govukPrototypeKit = require('govuk-prototype-kit')
+const fs = require('node:fs')
+const path = require('node:path')
 const router = govukPrototypeKit.requests.setupRouter()
 const dateFormat1 = { day: 'numeric', month: 'long', year: 'numeric' }
+const { popName, ppName, lastUpdatedDate } = require('./config.json')
+const popFirstName = popName.trim().split(/\s+/)[0]
+
+function scenarioPaths(route) {
+    const paths = [route, route.replace('/:version', '/splan9/:scenarioMode(create|update)')]
+    if (/\/plan-overview(?:-(?:later|achieved|removed))?$/.test(route)) {
+        return [...paths, ...paths.map(scenarioPath => `${scenarioPath}.html`)]
+    }
+    return paths
+}
+
+router.param('scenarioMode', (req, res, next, scenarioMode) => {
+    req.params.version = `splan9/${scenarioMode}`
+    next()
+})
+
+function renderScenarioPage(req, res, page, locals) {
+    let template = `${req.params.version}/${page}.html`
+    const fallback = `MVP-update/${page}.html`
+    if (req.params.version === 'postNRO'
+        && !fs.existsSync(path.join(__dirname, 'views', template))
+        && fs.existsSync(path.join(__dirname, 'views', fallback))) {
+        template = fallback
+    }
+    return res.render(template, locals)
+}
 
 /**
  * This is the name of the design revision
  * Make sure this matches the root folder of your designs!
  */
-var DESIGN_VERSION="splan8"
+var DESIGN_VERSION="postNRO"
 
 /**
  * Here we add routes to the application,
@@ -33,6 +61,36 @@ var DESIGN_VERSION="splan8"
  * Let's set up a place to store our goal objects
  */
 router.use((req, res, next) => {
+    if (/^\/postNRO-agree(?:\/|$)/.test(req.path)) {
+        return res.redirect(307, req.originalUrl.replace(/^\/postNRO-agree/, '/postNRO'))
+    }
+    if (/^\/splan9-(create|update)(?:\/|$)/.test(req.path)) {
+        return res.redirect(307, req.originalUrl.replace(/^\/splan9-(create|update)/, '/splan9/$1'))
+    }
+    res.locals.popName = popName
+    res.locals.popFirstName = popFirstName
+    res.locals.ppName = ppName
+    res.locals.lastUpdatedDate = lastUpdatedDate
+    const scenarioSegments = req.path.split('/').filter(Boolean)
+    const nestedScenario = scenarioSegments[0] === 'splan9' && ['create', 'update'].includes(scenarioSegments[1])
+    res.locals.scenarioBasePath = `/${scenarioSegments.slice(0, nestedScenario ? 2 : 1).join('/')}`
+    res.locals.showPlanInformationAlerts = req.method === 'GET'
+        && /^\/postNRO\/plan-overview(?:-(?:later|achieved|removed))?(?:\.html)?\/?$/.test(req.path)
+    if (req.method === 'GET' && ['true', 'false'].includes(req.query.showExampleGoals)) {
+        const showExampleGoals = req.query.showExampleGoals === 'true'
+        if (req.session.showExampleGoals !== showExampleGoals || !req.session.data.goals) {
+            req.session.showExampleGoals = showExampleGoals
+            req.session.data = {}
+            delete req.session.postNroPlanJustConfirmed
+            if (showExampleGoals) loadExampleGoals(req.session.data)
+        }
+    }
+    res.locals.showExampleGoals = req.session.showExampleGoals === true
+    if (scenarioSegments[0] === 'postNRO' && req.query.supervisionPackageChanged === 'true') {
+        req.session.data.postNroSupervisionPackageChanged = true
+    }
+    res.locals.supervisionPackageChanged = scenarioSegments[0] === 'postNRO'
+        && req.session.data.postNroSupervisionPackageChanged === true
     /**
      * Let's make sure we haven't already set up our goals array.
      * If we overwrite it, we'll lose all the goals we've added this session!
@@ -43,23 +101,13 @@ router.use((req, res, next) => {
 
         req.session.data.notes = []
     }
+    res.locals.data = req.session.data
     return next()
 })
 
-// Removed adding goals by default
-// You can get no goals if you use the create plan route
-// If you hit the link on the /index page for update plan
-// you get the goals added if none exist
-
-
-router.get('/:version/create-data', function (req, res) {
-
-    // empty data first
-    req.session.data = {};
-
-    if(!req.session.data.goals) {
-        console.log("yolo")
-        req.session.data.goals = [
+function loadExampleGoals(data) {
+    if(!data.goals) {
+        data.goals = [
             {
                 id: 1,
                 needArea: "Finance",
@@ -72,20 +120,20 @@ router.get('/:version/create-data', function (req, res) {
                 steps: [
                     {
                         id: 1,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "I will contact my GP for an appointment to discuss experiences of low mood and discuss what support I can be offered",
                         stepStatus: "completed",
                     },
                     {
                         id: 2,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "I will contact the Court to ask for more information on payment plan options to reduce the worry I have from my fine and Court costs",
                         stepStatus: 'completed',
                     },
                     {
                         id: 3,
                         who: "Probation practitioner",
-                        step: "I will support and signpost Sam as needed to ensure that she is able to get her fines and Court costs in a more manageable place",
+                        step: `I will support and signpost ${popFirstName} as needed to ensure that she is able to get her fines and Court costs in a more manageable place`,
                         stepStatus: "in-progress",
                     }
                 ]
@@ -103,26 +151,26 @@ router.get('/:version/create-data', function (req, res) {
                 steps: [
                     {
                         id: 1,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "Identify factors that contribute to causing me to feel stressed",
                         stepStatus: "in-progress",
                     },
                     {
                         id: 2,
                         who: "Probation practitioner",
-                        step: "Identify factors that contribute to causing Sam to feel stressed",
+                        step: `Identify factors that contribute to causing ${popFirstName} to feel stressed`,
                         stepStatus: "in-progress",
                     },
                     {
                         id: 3,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "Complete a brief intervention on the impact of binge drinking and its consequences on myself",
                         stepStatus: "not-started",
                     },
                     {
                         id: 4,
                         who: "Probation practitioner",
-                        step: "Complete a brief intervention on the impact of binge drinking and its consequences on Sam",
+                        step: `Complete a brief intervention on the impact of binge drinking and its consequences on ${popFirstName}`,
                         stepStatus: "not-started",
                     }
                 ]
@@ -141,8 +189,8 @@ router.get('/:version/create-data', function (req, res) {
                 goalObjective: "I will identify opportunities to re-engage in my previous hobbies, like rugby and general fitness.",
                 relatedNeedAreas: [],
                 status: "REMOVED",
-                statusReason: "Sam has removed this goal from her plan because she realised her immediate focus should be on managing stress and emotional well-being rather than adding new activities. " +
-                    "By prioritising her mental health and reducing stress-related alcohol use, Sam is concentrating on more critical aspects of her rehabilitation.",
+                statusReason: `${popFirstName} has removed this goal from her plan because she realised her immediate focus should be on managing stress and emotional well-being rather than adding new activities. ` +
+                    `By prioritising her mental health and reducing stress-related alcohol use, ${popFirstName} is concentrating on more critical aspects of her rehabilitation.`,
                 statusDate: "1 August 2024",
                 steps: []
             },
@@ -152,25 +200,25 @@ router.get('/:version/create-data', function (req, res) {
                 goalObjective: "I will explore options to manage my financial obligations to reduce stress and ensure stability for my family.",
                 relatedNeedAreas: [],
                 status: "ACHIEVED",
-                statusReason: "Sam has successfully explored and implemented strategies to manage her financial obligations, including contacting the court for payment options and creating a budget. " +
+                statusReason: `${popFirstName} has successfully explored and implemented strategies to manage her financial obligations, including contacting the court for payment options and creating a budget. ` +
                     "This has reduced her financial stress, allowing her to feel more confident in providing for her children and maintaining stability in her home",
                 statusDate: "1 August 2024",
                 steps: [
                     {
                         id: 1,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "Contacted the Court to inquire about payment plan options for my fine and court costs ",
                         stepStatus: "completed",
                     },
                     {
                         id: 2,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "Created a budget to track expenses and identify areas where I can save money",
                         stepStatus: "completed",
                     },
                     {
                         id: 3,
-                        who: "Sam",
+                        who: popFirstName,
                         step: "Consulted with a financial advisor or support service to get advice on managing my finances more effectively",
                         stepStatus: "completed",
                     },
@@ -178,7 +226,7 @@ router.get('/:version/create-data', function (req, res) {
             }
         ]
 
-        req.session.data.notes = [
+        data.notes = [
             {
                 type: 'GOAL',
                 subtype: 'REMOVED',
@@ -186,8 +234,8 @@ router.get('/:version/create-data', function (req, res) {
                 content: {
                     goalId: 4,
                     goalTitle: "I will identify opportunities to re-engage in my previous hobbies, like rugby and general fitness.",
-                    reason: "Sam has removed this goal from her plan because she realised her immediate focus should be on managing stress and emotional well-being rather than adding new activities. " +
-                        "By prioritising her mental health and reducing stress-related alcohol use, Sam is concentrating on more critical aspects of her rehabilitation."
+                    reason: `${popFirstName} has removed this goal from her plan because she realised her immediate focus should be on managing stress and emotional well-being rather than adding new activities. ` +
+                        `By prioritising her mental health and reducing stress-related alcohol use, ${popFirstName} is concentrating on more critical aspects of her rehabilitation.`
                 }
             },
             {
@@ -197,7 +245,7 @@ router.get('/:version/create-data', function (req, res) {
                 content: {
                     goalId: 5,
                     goalTitle: "I will explore options to manage my financial obligations to reduce stress and ensure stability for my family.",
-                    reason: "Sam has successfully explored and implemented strategies to manage her financial obligations, including contacting the court for payment options and creating a budget. " +
+                    reason: `${popFirstName} has successfully explored and implemented strategies to manage her financial obligations, including contacting the court for payment options and creating a budget. ` +
                         "This has reduced her financial stress, allowing her to feel more confident in providing for her children and maintaining stability in her home",
                 }
             },
@@ -206,9 +254,9 @@ router.get('/:version/create-data', function (req, res) {
                 subtype: 'PROGRESS',
                 createdAt: new Date(),
                 content: {
-                    overallNote: "Sam has only recently been sentenced in Court and our current focus has been on helping " +
+                    overallNote: `${popFirstName} has only recently been sentenced in Court and our current focus has been on helping ` +
                         "her understand the roles and responsibilities of Probation and understanding the requirements of her order. " +
-                        "Sam has shown some great early intentions to comply and better understand herself and her actions, " +
+                        `${popFirstName} has shown some great early intentions to comply and better understand herself and her actions, ` +
                         "both of which we can continue to build up to improve her resilience to life stressors.",
                     supportRequired: 'no',
                     supportRequiredNote: '',
@@ -219,7 +267,14 @@ router.get('/:version/create-data', function (req, res) {
         ]
     }
 
-    return res.redirect(`/${req.params.version}/plan-overview.html`)
+}
+
+router.get(scenarioPaths('/:version/create-data'), function (req, res) {
+    req.session.data = {}
+    req.session.showExampleGoals = true
+    delete req.session.postNroPlanJustConfirmed
+    loadExampleGoals(req.session.data)
+    return res.redirect(`/${req.params.version}/plan-overview`)
 })
 
 
@@ -227,16 +282,36 @@ router.get('/:version/create-data', function (req, res) {
  * Here's a super simple route that just renders the
  * views/splan6/index.html page.
  */
-router.get('/:version/index', function (req, res) {
-    return res.render(`${req.params.version}/index.html`)
+router.get('/postNRO/confirm-plan', (req, res) => {
+    const activeGoals = req.session.data.goals.filter(goal => goal.status === 'ACTIVE')
+    if (!activeGoals.length) {
+        return res.status(400).render('postNRO/plan-overview.html', {
+            ACTIVE_GOALS: activeGoals,
+            FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
+            ACHIEVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACHIEVED'),
+            REMOVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'REMOVED'),
+            confirmationGoalsError: 'To confirm the plan, create a goal to work on now'
+        })
+    }
+    return res.render('postNRO/confirm-plan.html')
+})
+
+router.get(['/postNRO', '/postNRO/index', '/postNRO/index.html'], (req, res) => {
+    const queryIndex = req.originalUrl.indexOf('?')
+    const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex)
+    return res.redirect(`/postNRO/plan-overview${query}`)
+})
+
+router.get(scenarioPaths('/:version/index'), function (req, res) {
+    return renderScenarioPage(req, res, "index")
 })
 
 /**
  * Another super simple route that just renders the
  * views/splan6/create-goal.html page.
  */
-router.get('/:version/create-goal', function (req, res) {
-    return res.render(`${req.params.version}/create-goal.njk`)
+router.get(scenarioPaths('/:version/create-goal'), function (req, res) {
+    return renderScenarioPage(req, res, 'create-goal')
 })
 
 /**
@@ -247,7 +322,7 @@ router.get('/:version/create-goal', function (req, res) {
  *     ...
  * </form>
  */
-router.post('/:version/create-goal', function (req, res) {
+router.post(scenarioPaths('/:version/create-goal'), function (req, res) {
     /**
      * Here we save all the data from the create-goal form
      * When data is POST'd from your web-browser, it's stored in the request (req) body.
@@ -328,7 +403,7 @@ router.post('/:version/create-goal', function (req, res) {
  * Here we set up the add steps route, we're being a bit fancy here and using
  * a path variable, :goalId, to add steps to a specific goal
  */
-router.get(`/:version/goal/:goalId/add-steps`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) => {
     /** We can access that path variable like so */
     const goalId = req.params.goalId
 
@@ -342,7 +417,7 @@ router.get(`/:version/goal/:goalId/add-steps`, (req, res, next) => {
      * Finally we pass that goal data to the view, so that we can use it in our page!
      * We can now access all of our relevant goal data through {{ GOAL_DATA }} in our HTML/template
      */
-    return res.render(`/${req.params.version}/add-steps.html`, {
+    return renderScenarioPage(req, res, "add-steps", {
         GOAL_DATA: goalData
     })
 })
@@ -351,7 +426,7 @@ router.get(`/:version/goal/:goalId/add-steps`, (req, res, next) => {
  * Add a post route for receiving the steps, which can then be added to the goal with
  * the id that matches :goalId in the URL.
  */
-router.post(`/:version/goal/:goalId/add-steps`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) => {
     /** We access that path variable and goal again */
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
@@ -402,8 +477,61 @@ router.post(`/:version/goal/:goalId/add-steps`, (req, res, next) => {
     return res.redirect(`/${req.params.version}/plan-overview`)
 })
 
-router.get(`/:version/plan-overview`, (req, res, next) => {
-    return res.render(`${req.params.version}/plan-overview.html`, {
+router.post('/postNRO/plan-overview', (req, res) => {
+    if (!['yes-agree', 'no-agree', 'no-answer'].includes(req.body.contact)) {
+        return res.status(400).render('postNRO/confirm-plan.html', {
+            contactError: 'Select whether you have shared the plan',
+            formValues: req.body
+        })
+    }
+    const noteFields = {
+        'yes-agree': { name: 'moreDetail1', id: 'more-detail1' },
+        'no-agree': { name: 'moreDetail2', id: 'more-detail2' },
+        'no-answer': { name: 'moreDetail3', id: 'more-detail3' }
+    }
+    const selectedNotes = noteFields[req.body.contact]
+    if (typeof req.body[selectedNotes.name] !== 'string' || !req.body[selectedNotes.name].trim()) {
+        return res.status(400).render('postNRO/confirm-plan.html', {
+            notesError: req.body.contact === 'no-answer'
+                ? `Explain why you have not shared the plan with ${popFirstName}`
+                : `Enter notes including ${popFirstName}'s views`,
+            notesErrorId: selectedNotes.id,
+            formValues: req.body
+        })
+    }
+    if (req.body.confirmPlan === 'true') {
+        const confirmedAt = new Date()
+        if (!req.session.data.postNroPlanConfirmationHistory) {
+            req.session.data.postNroPlanConfirmationHistory = []
+            if (req.session.data.postNroPlanConfirmed === 'true' && req.session.data.postNroPlanConfirmedDate) {
+                req.session.data.postNroPlanConfirmationHistory.push({
+                    date: req.session.data.postNroPlanConfirmedDate
+                })
+            }
+        }
+        const confirmedDate = confirmedAt.toLocaleDateString('en-GB', dateFormat1)
+        req.session.data.postNroPlanConfirmationHistory.unshift({
+            date: confirmedDate,
+            timestamp: confirmedAt.toISOString(),
+            contact: req.body.contact,
+            notes: req.body[selectedNotes.name].trim()
+        })
+        req.session.data.postNroPlanConfirmed = 'true'
+        req.session.data.postNroPlanConfirmedDate = confirmedDate
+        req.session.postNroPlanJustConfirmed = true
+        delete req.session.data.postNroSupervisionPackageChanged
+    }
+    return res.redirect('/postNRO/plan-overview')
+})
+
+router.get(scenarioPaths(`/:version/plan-overview`), (req, res, next) => {
+    let planJustConfirmed = false
+    if (req.params.version === 'postNRO') {
+        planJustConfirmed = req.session.postNroPlanJustConfirmed === true
+        delete req.session.postNroPlanJustConfirmed
+    }
+    return renderScenarioPage(req, res, "plan-overview", {
+        planJustConfirmed,
         ACTIVE_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACTIVE'),
         FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
         REMOVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'REMOVED'),
@@ -411,8 +539,8 @@ router.get(`/:version/plan-overview`, (req, res, next) => {
     })
 })
 
-router.get(`/:version/plan-overview-removed`, (req, res, next) => {
-    return res.render(`${req.params.version}/plan-overview-removed.html`, {
+router.get(scenarioPaths(`/:version/plan-overview-removed`), (req, res, next) => {
+    return renderScenarioPage(req, res, "plan-overview-removed", {
         ACTIVE_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACTIVE'),
         FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
         REMOVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'REMOVED'),
@@ -420,8 +548,8 @@ router.get(`/:version/plan-overview-removed`, (req, res, next) => {
     })
 })
 
-router.get(`/:version/plan-overview-later`, (req, res, next) => {
-    return res.render(`${req.params.version}/plan-overview-later.html`, {
+router.get(scenarioPaths(`/:version/plan-overview-later`), (req, res, next) => {
+    return renderScenarioPage(req, res, "plan-overview-later", {
         ACTIVE_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACTIVE'),
         FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
         REMOVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'REMOVED'),
@@ -429,8 +557,8 @@ router.get(`/:version/plan-overview-later`, (req, res, next) => {
     })
 })
 
-router.get(`/:version/plan-overview-achieved`, (req, res, next) => {
-    return res.render(`${req.params.version}/plan-overview-achieved.html`, {
+router.get(scenarioPaths(`/:version/plan-overview-achieved`), (req, res, next) => {
+    return renderScenarioPage(req, res, "plan-overview-achieved", {
         ACTIVE_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACTIVE'),
         FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
         REMOVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'REMOVED'),
@@ -438,37 +566,37 @@ router.get(`/:version/plan-overview-achieved`, (req, res, next) => {
     })
 })
 
-router.get(`/:version/agreed-plan`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/agreed-plan`), (req, res, next) => {
     /**
      *  We can now access all goal data through {{ GOALS_DATA }} in our HTML/template
      */
-    return res.render(`${req.params.version}/agreed-plan.html`, {
+    return renderScenarioPage(req, res, "agreed-plan", {
         GOALS_DATA: req.session.data.goals.filter(goal => goal.date),
         GOALS_FOR_LATER_DATA: req.session.data.goals.filter(goal => !goal.date)
     })
 })
 
-router.get(`/:version/agreed-plan-later`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/agreed-plan-later`), (req, res, next) => {
     /**
      *  We can now access all goal data through {{ GOALS_DATA }} in our HTML/template
      */
-    return res.render(`${req.params.version}/agreed-plan-later.html`, {
+    return renderScenarioPage(req, res, "agreed-plan-later", {
         GOALS_DATA: req.session.data.goals.filter(goal => goal.date),
         GOALS_FOR_LATER_DATA: req.session.data.goals.filter(goal => !goal.date)
     })
 })
 
-router.get(`/:version/progress`, (req, res, next) => {
-    return res.render(`${req.params.version}/progress.html`, {
+router.get(scenarioPaths(`/:version/progress`), (req, res, next) => {
+    return renderScenarioPage(req, res, "progress", {
         NOTES: req.session.data.notes.toReversed()
     })
 })
 
-router.get(`/:version/record-progress`, (req, res, next) => {
-    return res.render(`${req.params.version}/record-progress.html`)
+router.get(scenarioPaths(`/:version/record-progress`), (req, res, next) => {
+    return renderScenarioPage(req, res, "record-progress")
 })
 
-router.post(`/:version/record-progress`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/record-progress`), (req, res, next) => {
     const { overallNote, supportRequired, supportRequiredNote, popInvolvement, popInvolvementNote } = req.body
 
     const note = {
@@ -489,17 +617,17 @@ router.post(`/:version/record-progress`, (req, res, next) => {
     return res.redirect(`/${req.params.version}/progress`)
 })
 
-router.get(`/:version/goal/:goalId/remove-goal`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/remove-goal`), (req, res, next) => {
     const goalId = req.params.goalId
 
     const goalData = req.session.data.goals[goalId - 1]
 
-    return res.render(`${req.params.version}/remove-goal.html`, {
+    return renderScenarioPage(req, res, "remove-goal", {
         GOAL_DATA: goalData
     })
 })
 
-router.post(`/:version/goal/:goalId/remove-goal`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/remove-goal`), (req, res, next) => {
     const goalId = Number(req.params.goalId)
 
     const goal = req.session.data.goals.find(goal => goal.id === goalId);
@@ -523,7 +651,7 @@ router.post(`/:version/goal/:goalId/remove-goal`, (req, res, next) => {
     return res.redirect(`/${req.params.version}/plan-overview-removed`)
 })
 
-router.get(`/:version/goal/:goalId/update-goal`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/update-goal`), (req, res, next) => {
     /** We can access that path variable like so */
     const goalId = Number(req.params.goalId)
 
@@ -553,14 +681,14 @@ router.get(`/:version/goal/:goalId/update-goal`, (req, res, next) => {
         
     ]
 
-    return res.render(`/${req.params.version}/update-goal.html`, {
+    return renderScenarioPage(req, res, "update-goal", {
         GOAL_DATA: goalData,
         STEP_STATUSES: stepStatuses,
         GOAL_NOTES: req.session.data.notes.filter(note => note.type === 'GOAL' && note.content.goalId === goalId).toReversed()
     })
 })
 
-router.post(`/:version/goal/:goalId/update-goal`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/update-goal`), (req, res, next) => {
     const goalId = Number(req.params.goalId)
 
     const goal = req.session.data.goals[goalId - 1]
@@ -604,16 +732,16 @@ router.post(`/:version/goal/:goalId/update-goal`, (req, res, next) => {
     }
 })
 
-router.get(`/:version/goal/:goalId/update-goal-details`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/update-goal-details`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
 
-    return res.render(`${req.params.version}/update-goal-details.html`, {
+    return renderScenarioPage(req, res, "update-goal-details", {
         GOAL_DATA: goalData
     })
 })
 
-router.post(`/:version/goal/:goalId/update-goal-details`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/update-goal-details`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
 
@@ -636,16 +764,16 @@ router.post(`/:version/goal/:goalId/update-goal-details`, (req, res, next) => {
     }
 })
 
-router.get(`/:version/goal/:goalId/achieve-goal`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/achieve-goal`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
 
-    return res.render(`${req.params.version}/goal-achieved.html`, {
+    return renderScenarioPage(req, res, "goal-achieved", {
         GOAL_DATA: goalData
     })
 })
 
-router.post(`/:version/goal/:goalId/achieve-goal`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/achieve-goal`), (req, res, next) => {
     const goalId = Number(req.params.goalId)
     const goal = req.session.data.goals.find(goal => goal.id === goalId);
     goal.status = 'ACHIEVED'
@@ -668,16 +796,16 @@ router.post(`/:version/goal/:goalId/achieve-goal`, (req, res, next) => {
     return res.redirect(`/${req.params.version}/plan-overview-achieved`)
 })
 
-router.get(`/:version/goal/:goalId/readd-goal`, (req, res, next) => {
+router.get(scenarioPaths(`/:version/goal/:goalId/readd-goal`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
 
-    return res.render(`/${req.params.version}/add-goal-to-plan.html`, {
+    return renderScenarioPage(req, res, "add-goal-to-plan", {
         GOAL_DATA: goalData
     })
 })
 
-router.post(`/:version/goal/:goalId/readd-goal`, (req, res, next) => {
+router.post(scenarioPaths(`/:version/goal/:goalId/readd-goal`), (req, res, next) => {
     const goalId = Number(req.params.goalId)
     const goal = req.session.data.goals.find(goal => goal.id === goalId);
 
@@ -695,4 +823,14 @@ router.post(`/:version/goal/:goalId/readd-goal`, (req, res, next) => {
         case 'ACTIVE':
             return res.redirect(`/${req.params.version}/plan-overview`)
     }
+})
+
+router.get(scenarioPaths('/:version/:page'), (req, res, next) => {
+    if (req.params.version !== 'postNRO') return next()
+    const page = req.params.page.replace(/\.html$/, '')
+    if (!/^[\w-]+$/.test(page)) return next()
+    const template = path.join(__dirname, 'views', req.params.version, `${page}.html`)
+    const fallback = path.join(__dirname, 'views', 'MVP-update', `${page}.html`)
+    if (fs.existsSync(template) || !fs.existsSync(fallback)) return next()
+    return renderScenarioPage(req, res, page)
 })

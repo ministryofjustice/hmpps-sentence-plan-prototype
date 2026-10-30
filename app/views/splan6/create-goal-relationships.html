@@ -14,7 +14,7 @@
 
 {% block content %}
     {% include "../includes/profile-banner.html" %}
-    <a href="/splan8/index" class="govuk-back-link">Back</a>
+    <a href="{{ scenarioBasePath }}/index" class="govuk-back-link">Back</a>
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-one-third">
@@ -23,32 +23,32 @@
                 label: 'Side navigation',
                 items: [{
                     text: 'Accommodation',
-                    href: 'create-goal'
+                    href: (scenarioBasePath ~ "/create-goal")
                 }, {
                     text: 'Employment and education',
-                    href: 'create-goal-employment'
+                    href: (scenarioBasePath ~ "/create-goal-employment")
                 }, {
                     text: 'Finance',
-                    href: 'create-goal-finance'
+                    href: (scenarioBasePath ~ "/create-goal-finance")
                     
                 }, {
                     text: 'Drug use',
-                    href:'create-goal-drugs'
+                    href:(scenarioBasePath ~ "/create-goal-drugs")
                     
                 }, {
                     text: 'Alcohol use',
-                    href:'create-goal-alcohol'
+                    href:(scenarioBasePath ~ "/create-goal-alcohol")
                 }, {
                     text: 'Health and wellbeing',
-                    href:'create-goal-health'
+                    href:(scenarioBasePath ~ "/create-goal-health")
                     
                 }, {
                     text: 'Personal relationships and community',
-                    href:'create-goal-relationships',
+                    href:(scenarioBasePath ~ "/create-goal-relationships"),
                     active: true
                 }, {
                     text: 'Thinking, behaviours and attitudes',
-                    href:'create-goal-thinking'
+                    href:(scenarioBasePath ~ "/create-goal-thinking")
                 }]
             }) }}
         </div>
@@ -57,15 +57,15 @@
             </br>
             <h1 class="govuk-heading-l">
                 <span class="govuk-caption-l">Personal relationships and community</span>
-                Create a goal with Sam
+                Create a goal with {{ popFirstName }}
             </h1>
 
             {% include "../includes/info-from-assessment-finance.html" %}
 
-            <form method="post" action="/splan6/create-goal">
+            <form method="post" action="{{ scenarioBasePath }}/create-goal">
                 <input hidden name="needArea" value="Personal relationships and community">
                 <div class="govuk-form-group goal">
-                    <label class="govuk-label govuk-label--m" for="goalObjective">What goal should Sam try to achieve?</label>
+                    <label class="govuk-label govuk-label--m" for="goalObjective">What goal should {{ popFirstName }} try to achieve?</label>
                     <div id="goalObjective-hint" class="govuk-hint govuk-!-margin-bottom-2">
                         Search for a suggested goal or enter your own. Add one goal at a time.
                     </div>
@@ -112,7 +112,7 @@
                 <div class="govuk-form-group">
                     <fieldset class="govuk-fieldset">
                         <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                            Can Sam start working on this goal now?
+                            Can {{ popFirstName }} start working on this goal now?
                         </legend>
                         <div class="govuk-radios" data-module="govuk-radios">
                             <div class="govuk-radios__item" onclick="toggleDiv('isActiveGoal')">
@@ -158,7 +158,7 @@
                         name: "date",
                         fieldset: {
                             legend: {
-                                text: "When should Sam aim to achieve this goal?",
+                                text: ("When should " ~ popFirstName ~ " aim to achieve this goal?"),
                                 isPageHeading: false,
                                 classes: "govuk-fieldset__legend--m"
                             }

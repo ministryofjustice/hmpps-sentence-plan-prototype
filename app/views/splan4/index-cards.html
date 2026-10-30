@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -117,7 +117,7 @@
               
               
            <h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>
           
            <ul class="govuk-list">
@@ -147,7 +147,7 @@
           
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" aria-current="page" href="#1">About Joan</a>
+            <a class="moj-sub-navigation__link" aria-current="page" href="#1">About {{ popFirstName }}</a>
           </li>
       
          <!-- <li class="moj-sub-navigation__item">
@@ -155,11 +155,11 @@
           </li>-->
       
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4/goals-overview">Goals</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/goals-overview">Goals</a>
           </li>
 
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4/agree-not">Plan summary</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/agree-not">Plan summary</a>
           </li>
           
          <!-- <li class="moj-sub-navigation__item">
@@ -187,7 +187,7 @@
        </svg>
      
        <div class="moj-banner__message">
-         <h2 class="govuk-heading-s"><a href="objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
+         <h2 class="govuk-heading-s"><a href="{{ scenarioBasePath }}/objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
        </div>
      
      </div>-->
@@ -240,8 +240,8 @@
 
           <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
-              <h1 class="govuk-heading-xl">About Joan</h1>
-              <p class="govuk-body">This is based on Joan's assessment from 25 March 2024.</p>
+              <h1 class="govuk-heading-xl">About {{ popFirstName }}</h1>
+              <p class="govuk-body">This is based on {{ popFirstName }}'s assessment from 25 March 2024.</p>
             </div>
           </div>
 

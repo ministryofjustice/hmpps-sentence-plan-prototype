@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -117,7 +117,7 @@
               
               
            <h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>
           
            <ul class="govuk-list">
@@ -140,7 +140,7 @@
 
       <div class="govuk-grid-column-full">
         
-        <a href="/splan4/goal-1b.html" class="govuk-back-link">Back</a>
+        <a href="{{ scenarioBasePath }}/goal-1b.html" class="govuk-back-link">Back</a>
         
         <!--<nav class="moj-sub-navigation planprogressContain" aria-label="Sub navigation">
   
@@ -160,7 +160,7 @@
           
         <div class="govuk-grid-column-two-thirds">
        <!-- <h1 class="govuk-heading-l">
-            What goal is Joan trying to achieve?</h1>-->
+            What goal is {{ popFirstName }} trying to achieve?</h1>-->
 
 
 
@@ -190,7 +190,7 @@
        </svg>
      
        <div class="moj-banner__message">
-         <h2 class="govuk-heading-s"><a href="objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
+         <h2 class="govuk-heading-s"><a href="{{ scenarioBasePath }}/objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
        </div>
      
      </div>-->
@@ -253,7 +253,7 @@
                   <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
                     <span class="govuk-caption-xl">Accommodation goal</span>
                     <h1 class="govuk-fieldset__heading govuk-!-margin-bottom-2">
-                        Add steps with Joan to help them work towards this goal 
+                        Add steps with {{ popFirstName }} to help them work towards this goal 
                     </h1>
 
                     <div class="govuk-inset-text govuk-!-margin-bottom-0">
@@ -361,7 +361,7 @@
       <div class="govuk-radios__item">
         <input class="govuk-radios__input" id="contact" name="contact" type="radio" value="email" >
         <label class="govuk-label govuk-radios__label" for="contact">
-            Joan
+            {{ popFirstName }}
         </label>
       </div>
 
@@ -408,7 +408,7 @@
 
 
 <div class="govuk-button-group govuk-!-margin-top-9">
-    <a href="/splan4/goal-3.html" type="submit" class="govuk-button" data-module="govuk-button">
+    <a href="{{ scenarioBasePath }}/goal-3.html" type="submit" class="govuk-button" data-module="govuk-button">
         Save and review goal
     </a>
 
@@ -430,7 +430,7 @@
                 </div>
                 <div class="card-body card-3-body">
                   
-                  <p >Joan <strong>wants to make changes and knows how.</strong></p>
+                  <p >{{ popFirstName }} <strong>wants to make changes and knows how.</strong></p>
                   
                   <p class="updatedDate">Last updated: 29 February 2024</p>
                               

@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -144,7 +144,7 @@
         <nav class="moj-side-navigation mt0" aria-label="Side navigation" style="padding-top: 0;">
           <ul class="moj-side-navigation__list">
             <li class="moj-side-navigation__item">
-              <a href="index" aria-current="location">About Luis</a>
+              <a href="{{ scenarioBasePath }}/index" aria-current="location">About Luis</a>
             </li>
     
             <li class="moj-side-navigation__item">
@@ -152,7 +152,7 @@
             </li>
     
             <li class="moj-side-navigation__item  moj-side-navigation__item--active">
-              <a href="objectives">Objectives</a>
+              <a href="{{ scenarioBasePath }}/objectives">Objectives</a>
             </li>
             
             <li class="moj-side-navigation__item">
@@ -183,7 +183,7 @@
           <div class="card-body">
             
             <h3 class="govuk-heading-s">Practitioner name</h3>
-            <p>Alexis Rush</p>
+            <p>{{ ppName }} Rush</p>
             
             <h3 class="govuk-heading-s">Note</h3>
            <p>Luis wants to find a job so they can feel more confident. have more money and develop their skills.</p>

@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -91,7 +91,7 @@
         <main class="govuk-main-wrapper " id="main-content" role="main">
           
           
-          <div class="backhome"><a href="home" class="govuk-back-link">Back to your cases</a></div>
+          <div class="backhome"><a href="{{ scenarioBasePath }}/home" class="govuk-back-link">Back to your cases</a></div>
           
           
           
@@ -192,7 +192,7 @@
 
   <ul class="moj-sub-navigation__list">
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="profile-med">Case timeline</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/profile-med">Case timeline</a>
     </li>
 
     <li class="moj-sub-navigation__item">
@@ -216,7 +216,7 @@
   
   <h1 class="govuk-heading-l mb40">Case tasks
     
-    <span class="action-header"><a href="manage-tasks" class="govuk-button govuk-button--secondary mb0">Manage tasks</a></span>
+    <span class="action-header"><a href="{{ scenarioBasePath }}/manage-tasks" class="govuk-button govuk-button--secondary mb0">Manage tasks</a></span>
   </h1>
    
    

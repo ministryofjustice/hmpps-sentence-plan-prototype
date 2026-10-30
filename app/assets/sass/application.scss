@@ -13,6 +13,54 @@
 @import "moj";
 @import "print";
 
+.moj-header {
+    border-bottom: 0;
+
+    @include govuk-media-query($from: desktop) {
+        padding-bottom: govuk-spacing(3);
+
+        .moj-header__container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: govuk-spacing(4);
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .moj-header__logo,
+        .moj-header__content {
+            float: none;
+            padding-bottom: 0;
+        }
+
+        .moj-header__navigation {
+            margin-top: 0;
+        }
+    }
+}
+
+.app-header-account .moj-header__navigation-link:hover {
+    text-decoration: none !important;
+}
+
+.app-plan-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: govuk-spacing(3);
+    margin: govuk-spacing(3) 0 govuk-spacing(6);
+
+    .moj-banner {
+        margin-bottom: 0;
+    }
+
+    &__reasons {
+        line-height: 19px;
+    }
+}
+
 .app-link-print {
 
     float: right;

@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -117,7 +117,7 @@
               
               
            <h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>
           
            <ul class="govuk-list">
@@ -162,7 +162,7 @@
           
         <div class="govuk-grid-column-two-thirds">
        <!-- <h1 class="govuk-heading-l">
-            What goal is Joan trying to achieve?</h1>-->
+            What goal is {{ popFirstName }} trying to achieve?</h1>-->
 
 
 
@@ -192,7 +192,7 @@
        </svg>
      
        <div class="moj-banner__message">
-         <h2 class="govuk-heading-s"><a href="objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
+         <h2 class="govuk-heading-s"><a href="{{ scenarioBasePath }}/objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
        </div>
      
      </div>-->
@@ -248,13 +248,13 @@
                 <div class="profile-banner-plan profileFIlters">
      
            <!--<h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>-->
           
            <ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body govuk-!-font-size-27" style="padding-top: 0px;">
                 
-            <strong>Joan Smith</strong>
+            <strong>{{ popName }}</strong>
               </li>
             <li style="padding-top: 8px;">CRN: Z804100</li>
              <li style="padding-top: 8px;">CRN: Z804100</li>
@@ -273,10 +273,10 @@
           <nav class="moj-sub-navigation planprogressContain" aria-label="Sub navigation">
           <ul class="moj-sub-navigation__list">
             <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link" href="/splan4">About Joan</a>
+              <a class="moj-sub-navigation__link" href="/splan4">About {{ popFirstName }}</a>
             </li>
             <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link"   href="/splan4/goals-overview">Goals</a>
+              <a class="moj-sub-navigation__link"   href="{{ scenarioBasePath }}/goals-overview">Goals</a>
             </li>
             <li class="moj-sub-navigation__item">
               <a class="moj-sub-navigation__link" aria-current="page" href="#">Plan summary</a>
@@ -293,19 +293,19 @@
         <div class="govuk-grid-row">
             <div class="govuk-grid-column-two-thirds">
             
-                <h1 class="govuk-heading-xl">Joan's plan</h1>
+                <h1 class="govuk-heading-xl">{{ popFirstName }}'s plan</h1>
     
 
                 <div class="govuk-inset-text">
-                  You and Joan need to agree to this plan before you can view the plan summary.
+                  You and {{ popFirstName }} need to agree to this plan before you can view the plan summary.
 
 
                 </div>
 
 
                 <div class="govuk-button-group govuk-!-margin-top-5">
-                  <a href="/splan4/agree-1" type="submit" class="govuk-button" data-module="govuk-button">
-                    Agree plan with Joan
+                  <a href="{{ scenarioBasePath }}/agree-1" type="submit" class="govuk-button" data-module="govuk-button">
+                    Agree plan with {{ popFirstName }}
                   </a>
      
                 </div>

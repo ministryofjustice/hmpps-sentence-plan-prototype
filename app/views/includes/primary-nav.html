@@ -7,13 +7,13 @@
     classes: "govuk-!-display-none-print",
     items: [
       {
-        text: "Sam's plan",
-        href: '/MVP-create/plan-overview',
+        text: (popFirstName ~ "'s plan"),
+        href: (scenarioBasePath ~ "/plan-overview"),
         active: true
       },
       {
-        text: 'About Sam',
-        href: '/MVP-create/about',
+        text: ("About " ~ popFirstName),
+        href: (scenarioBasePath ~ "/about"),
         active: false
       }
     ]
@@ -24,18 +24,18 @@
     classes: "govuk-!-display-none-print",
     items: [
       {
-        text: "Sam's plan",
-        href: '/MVP-update/plan-overview',
+        text: (popFirstName ~ "'s plan"),
+        href: (scenarioBasePath ~ "/plan-overview"),
         active: true
       },
       {
-        text: "Sam's progress",
-        href: '/MVP-update/progress',
+        text: (popFirstName ~ "'s progress"),
+        href: (scenarioBasePath ~ "/progress"),
         active: false
       },
       {
-        text: 'About',
-        href: '/MVP-update/about',
+        text: ("About " ~ popFirstName),
+        href: (scenarioBasePath ~ "/about"),
         active: false
       }
     ]

@@ -45,7 +45,7 @@
         </div>
         </div>
 
-     <a href="/splan5/plan-overview" class="govuk-back-link">Back</a> 
+     <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a> 
 
   <div class="govuk-grid-row">
   </br>
@@ -55,7 +55,7 @@
         Does John agree to this plan?
       </h1>
 
-      <form class="form" action="/splan5/plan-agreed-overview" method="post">
+      <form class="form" action="{{ scenarioBasePath }}/plan-agreed-overview" method="post">
 
         
         
@@ -113,7 +113,7 @@
         }) }}
 
         <p class="govuk-body">
-          <a href="plan-overview" class="govuk-link govuk-link--no-visited-state">Change goals</a>
+          <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-link govuk-link--no-visited-state">Change goals</a>
         </p>
       </form>
 

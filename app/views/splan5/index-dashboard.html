@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -94,15 +94,15 @@
 
         <ul class="moj-primary-navigation__list">
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link" aria-current="page" href="/splan5/index">About John</a>
+            <a class="moj-primary-navigation__link" aria-current="page" href="{{ scenarioBasePath }}/index">About John</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"   href="/splan5/goals-overview">Goals</a>
+            <a class="moj-primary-navigation__link"   href="{{ scenarioBasePath }}/goals-overview">Goals</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"   href="/splan5/plan-agreed-overview">Plan summary</a>
+            <a class="moj-primary-navigation__link"   href="{{ scenarioBasePath }}/plan-agreed-overview">Plan summary</a>
           </li>
 
 
@@ -145,7 +145,7 @@
             </h1>
             
             <div class="govuk-button-group" >
-              <form class="form" action="/splan5/create-goal" method="post">
+              <form class="form" action="{{ scenarioBasePath }}/create-goal" method="post">
                 <button type="submit" class="govuk-button" data-module="govuk-button ">
                   Create goal
                 </button>
@@ -433,7 +433,7 @@
                     </div>
                     <div class="card-body card-3-body">
                       <p class="govuk-body">Accommodation
-                        <a href="/splan5/create-goal" class="govuk-link govuk-link--no-visited-state" style="padding-left: 50px;">Create goal</a>
+                        <a href="{{ scenarioBasePath }}/create-goal" class="govuk-link govuk-link--no-visited-state" style="padding-left: 50px;">Create goal</a>
                       </p>
                       <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 
@@ -469,7 +469,7 @@
                               
                       
                       <p class="govuk-body govuk-!-font-size-19"" >Accommodation
-                        <a href="/splan5/create-goal" class="govuk-link govuk-link--no-visited-state" style="padding-left: 50px;">Create goal</a>
+                        <a href="{{ scenarioBasePath }}/create-goal" class="govuk-link govuk-link--no-visited-state" style="padding-left: 50px;">Create goal</a>
                       </p>
                       <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 
@@ -518,14 +518,14 @@
 
               <p class="govuk-body ">John may be required to seek independent accommodation and there needs to be consideration made of the victim of his index offence, the need to protect his partner and their child and to minimise / prevent opportunities to frequent pro- offending peers. </p>
 
-           <p class="govuk-body"><a href="/splan5/create-goal" class="govuk-link govuk-link--no-visited-state">Create an accommodation goal</a></p>
+           <p class="govuk-body"><a href="{{ scenarioBasePath }}/create-goal" class="govuk-link govuk-link--no-visited-state">Create an accommodation goal</a></p>
         
            <h1 class="govuk-heading-m govuk-!-margin-bottom-0">Finance</h1>
            <p class="govuk-body-s " style="color: #505a5f;font-size: 1rem;">Created on 20 March 2024 by Joe Bloggs.</p>
 
               <p class="govuk-body ">John may be required to seek independent accommodation and there needs to be consideration made of the victim of his index offence, the need to protect his partner and their child and to minimise / prevent opportunities to frequent pro- offending peers. </p>
 
-           <p class="govuk-body"><a href="/splan5/create-goal" class="govuk-link govuk-link--no-visited-state">Create a finance goal</a></p>
+           <p class="govuk-body"><a href="{{ scenarioBasePath }}/create-goal" class="govuk-link govuk-link--no-visited-state">Create a finance goal</a></p>
         
             </div>
           </div>

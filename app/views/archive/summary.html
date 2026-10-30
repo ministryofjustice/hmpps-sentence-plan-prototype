@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -91,7 +91,7 @@
         <main class="govuk-main-wrapper " id="main-content" role="main">
           
           
-          <div class="backhome"><a href="home" class="govuk-back-link">Back to your cases</a></div>
+          <div class="backhome"><a href="{{ scenarioBasePath }}/home" class="govuk-back-link">Back to your cases</a></div>
           
           
           
@@ -206,19 +206,19 @@
 
   <ul class="moj-sub-navigation__list">
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="profile">Timeline</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/profile">Timeline</a>
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="tasks">Case tasks</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/tasks">Case tasks</a>
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" aria-current="page" href="3">Case details</a>
+      <a class="moj-sub-navigation__link" aria-current="page" href="{{ scenarioBasePath }}/3">Case details</a>
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="notes">Notes <span id="notifications" class="moj-notification-badge secondary-badge">2</span></a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/notes">Notes <span id="notifications" class="moj-notification-badge secondary-badge">2</span></a>
     </li>
   </ul>
   

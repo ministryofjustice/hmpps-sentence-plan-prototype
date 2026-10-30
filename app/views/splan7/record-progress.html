@@ -2,7 +2,7 @@
 {% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
 
 {% block pageTitle %}
-  Sam's progress – {{ serviceName }} – GOV.UK Prototype Kit
+  {{ popFirstName }}'s progress – {{ serviceName }} – GOV.UK Prototype Kit
 {% endblock %}
 
 {% block main %}
@@ -13,29 +13,29 @@
 {% block content %}
   {% include "../includes/profile-banner.html" %}
 
-  <a href="/splan7/plan-overview" class="govuk-back-link">Back</a>
+  <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
   <main class="govuk-main-wrapper">
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        <h1 class="govuk-heading-l">Record Sam's progress on their plan</h1>
+        <h1 class="govuk-heading-l">Record {{ popFirstName }}'s progress on their plan</h1>
         <p class="govuk-body">
-          <a href="progress" class="govuk-link govuk-link--no-visited-state">View all notes on progress</a>
+          <a href="{{ scenarioBasePath }}/progress" class="govuk-link govuk-link--no-visited-state">View all notes on progress</a>
         </p>
 
         <form class="form" method="post">
           {{ govukInsetText({
-            text: "You updated 3 goals in Sam's plan."
+            text: ("You updated 3 goals in " ~ popFirstName ~ "'s plan.")
           }) }}
 
           {{ govukTextarea({
             name: "overallNote",
             rows: "4",
             label: {
-              text: "How is Sam doing on their plan?",
+              text: ("How is " ~ popFirstName ~ " doing on their plan?"),
               classes: "govuk-label--m"
             },
             hint: {
-              text: "For example, what progress Sam is making, how motivated and engaged they are, or any strengths they have developed."
+              text: ("For example, what progress " ~ popFirstName ~ " is making, how motivated and engaged they are, or any strengths they have developed.")
             }
           }) }}
 
@@ -69,7 +69,7 @@
             name: "supportRequired",
             fieldset: {
               legend: {
-                text: "Does Sam need any support to achieve their goals?",
+                text: ("Does " ~ popFirstName ~ " need any support to achieve their goals?"),
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--m"
               }
@@ -104,10 +104,10 @@
               autocomplete: "text",
               spellcheck: false,
               label: {
-                text: "Enter how Sam is feeling about their plan"
+                text: ("Enter how " ~ popFirstName ~ " is feeling about their plan")
               },
               hint: {
-                text: "Sam must answer this question."
+                text: (popFirstName ~ " must answer this question.")
               }
             }) }}
           {% endset %}
@@ -129,7 +129,7 @@
             name: "popInvolvement",
             fieldset: {
               legend: {
-                text: "Was Sam involved in this update?",
+                text: ("Was " ~ popFirstName ~ " involved in this update?"),
                 isPageHeading: true,
                 classes: "govuk-fieldset__legend--m"
               }

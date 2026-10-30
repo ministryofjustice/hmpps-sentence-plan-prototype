@@ -112,14 +112,14 @@
 
 {% include "../includes/profile-banner.html" %}
 {%- from "../includes/datepicker.html" import hmppsDatePicker -%}
-<a href="/MVP-update/create-goal" class="govuk-back-link">Back</a> 
+<a href="{{ scenarioBasePath }}/create-goal" class="govuk-back-link">Back</a> 
 
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
     <h1 class="govuk-heading-l">
       <span class="govuk-caption-l">{{ GOAL_DATA.goalObjective }}</span>
-      Add steps to Sam's goal
+      Add steps to {{ popFirstName }}'s goal
     </h1>
 
     <div class="govuk-grid-row">
@@ -158,8 +158,8 @@
                         disabled: true
                       },
                       {
-                        value: "Sam",
-                        text: "Sam"
+                        value: popFirstName,
+                        text: popFirstName
                       },
                       {
                         value: "Probation practitioner",
@@ -235,7 +235,7 @@
                       </label>
                       <select class="govuk-select" id="who${count}" name="who${count}">
                         <option value="" selected="" disabled="">Select who</option>
-                        <option value="Sam">Sam</option>
+                        <option value="{{ popFirstName }}">{{ popFirstName }}</option>
                         <option value="Probation practitioner">Probation practitioner</option>
                         <option value="Programme staff">Programme staff</option>
                         <option value="Partnership agency">Partnership agency</option>

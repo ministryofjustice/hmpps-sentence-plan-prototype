@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -117,13 +117,13 @@
               
               
            <!--<h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>-->
           
            <ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body govuk-!-font-size-27" style="padding-top: 0px;">
                 
-            <strong>Joan Smith</strong>
+            <strong>{{ popName }}</strong>
               </li>
             <li style="padding-top: 8px;">CRN: Z804100</li>
              <li style="padding-top: 8px;">CRN: Z804100</li>
@@ -152,7 +152,7 @@
           
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4">About Joan</a>
+            <a class="moj-sub-navigation__link" href="/splan4">About {{ popFirstName }}</a>
           </li>
       
          <!-- <li class="moj-sub-navigation__item">
@@ -160,12 +160,12 @@
           </li>-->
       
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link"  aria-current="page" href="objectives2">Goals</a>
+            <a class="moj-sub-navigation__link"  aria-current="page" href="{{ scenarioBasePath }}/objectives2">Goals</a>
           </li>
 
 
         <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4/agree-not">Plan summary</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/agree-not">Plan summary</a>
           </li> 
 
 
@@ -174,7 +174,7 @@
 
                 <ul>
                 <li class="moj-sub-navigation__item govuk-!-margin-top-1" style="float:right;padding-right:0">
-                        <a class="govuk-button" href="/splan4/agree-1" >
+                        <a class="govuk-button" href="{{ scenarioBasePath }}/agree-1" >
                             Agree plan</a>
                 </li>
                 </ul>
@@ -219,7 +219,7 @@
 
         
         <h1 class="govuk-heading-l govuk-!-padding-bottom-2">
-          Joan's goals to work on now</h1>
+          {{ popFirstName }}'s goals to work on now</h1>
       </div>
     
       <div class="moj-page-header-actions__actions">
@@ -250,7 +250,7 @@
        </svg>
      
        <div class="moj-banner__message">
-         <h2 class="govuk-heading-s"><a href="objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
+         <h2 class="govuk-heading-s"><a href="{{ scenarioBasePath }}/objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
        </div>
      
      </div>-->
@@ -369,7 +369,7 @@
                 </h2>
                     <div class="govuk-grid-row govuk-!-margin-bottom-0">
                         <div class="govuk-grid-column-two-thirds">
-                            <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan Smith</p>
+                            <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }}</p>
                         </div>
                         <div class="govuk-grid-column-one-third">
                             <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -534,7 +534,7 @@
                     </h2>
                         <div class="govuk-grid-row govuk-!-margin-bottom-0">
                             <div class="govuk-grid-column-two-thirds">
-                                <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan Smith</p>
+                                <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }}</p>
                             </div>
                             <div class="govuk-grid-column-one-third">
                                 <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -573,7 +573,7 @@
 <!--GOALS FOR LATER-->
 <div class="govuk-grid-row govuk-!-margin-top-8" >
     <h2 class="govuk-heading-l govuk-!-padding-bottom-2">
-        Joan's goals to work on later</h2>
+        {{ popFirstName }}'s goals to work on later</h2>
 </div>
 
 <div class="govuk-grid-row" >
@@ -732,7 +732,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -794,7 +794,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -815,7 +815,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -835,7 +835,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -899,7 +899,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>
@@ -919,7 +919,7 @@
                             </h2>
                                 <div class="govuk-grid-row govuk-!-margin-bottom-0">
                                     <div class="govuk-grid-column-two-thirds">
-                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">Joan smith</p>
+                                        <p class="govuk-!-padding-bottom-0 govuk-body-s">{{ popFirstName }} smith</p>
                                     </div>
                                     <div class="govuk-grid-column-one-third">
                                         <p class="	govuk-body-s" style="text-align: right;"><a href="#">Update</a></p>

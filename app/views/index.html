@@ -45,7 +45,7 @@
       href: '#'
       },
       serviceLabel: {
-      text: 'Sentence Plan',
+      text: serviceName,
       href: '#'
       },
       navigation: {
@@ -99,20 +99,31 @@
                classes: "govuk-tag--purple govuk-!-margin-bottom-1"
                }) }}
                <br>
-               Create and update a plan 
+               Sentence plan - post NRO 
             </h2>
 
                <ul class="govuk-list govuk-list--bullet ">
-                  <li>
-                     <a href="/MVP-create/plan-overview" class="govuk-link--no-visited-state">Create plan prototype for MVP</a>
+                   <li>
+                     <a href="/postNRO/plan-overview?showExampleGoals=true" class="govuk-link--no-visited-state">Confirm plan - with sample goals</a>
                   </li>
                   <li>
-                     <a href="/MVP-update/plan-overview" class="govuk-link--no-visited-state">Update plan prototype for MVP (uses goals created in create plan routes)</a>
+                     <a href="/postNRO/plan-overview?supervisionPackageChanged=true" class="govuk-link--no-visited-state">Reconfirm plan - trigger from Supervision package change</a><br />
+                     The alert will only show if the plan has already been confirmed. If the plan is not yet confirmed, the alert will not show. If the plan has been confirmed without the PoP, a combo alert is shown.
+                  </li>
+
+                   <li>
+                     <a href="/postNRO/plan-overview?showExampleGoals=false" class="govuk-link--no-visited-state">Empty plan</a>
+                  </li>
+                  <li>
+                     <a href="/MVP-create/plan-overview" class="govuk-link--no-visited-state">Create plan</a>
+                  </li>
+                  <li>
+                     <a href="/MVP-update/plan-overview" class="govuk-link--no-visited-state">Update plan</a>
                   </li>
                   <div class="govuk-body govuk-!-margin-bottom-1">or</div>
                   <li>
                      
-                     <a href="/MVP-update/create-data" class="govuk-link--no-visited-state">Clear data and use Update plan prototype for MVP with placeholder goals</a>
+                     <a href="/postNRO/create-data" class="govuk-link--no-visited-state">Clear data</a>
                   </li>
                   
                </ul>

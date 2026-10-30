@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -117,13 +117,13 @@
               
               
            <!--<h1 class="govuk-heading-m mb10">
-             Joan Smith
+             {{ popName }}
            </h1>-->
           
            <ul class="govuk-list govuk-!-margin-bottom-0">
             <li class="govuk-body govuk-!-font-size-27" style="padding-top: 0px;">
                 
-            <strong>Joan Smith</strong>
+            <strong>{{ popName }}</strong>
               </li>
             <li style="padding-top: 8px;">CRN: Z804100</li>
              <li style="padding-top: 8px;">CRN: Z804100</li>
@@ -152,7 +152,7 @@
           
         <ul class="moj-sub-navigation__list">
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" aria-current="page" href="#1">About Joan</a>
+            <a class="moj-sub-navigation__link" aria-current="page" href="#1">About {{ popFirstName }}</a>
           </li>
       
          <!-- <li class="moj-sub-navigation__item">
@@ -160,11 +160,11 @@
           </li>-->
       
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4/goals-overview">Goals</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/goals-overview">Goals</a>
           </li>
 
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="/splan4/agree-not">Plan summary</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/agree-not">Plan summary</a>
           </li>
           
          <!-- <li class="moj-sub-navigation__item">
@@ -192,7 +192,7 @@
        </svg>
      
        <div class="moj-banner__message">
-         <h2 class="govuk-heading-s"><a href="objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
+         <h2 class="govuk-heading-s"><a href="{{ scenarioBasePath }}/objectives2" class="govuk-link govuk-link--no-visited-state">1 suggested objective</a></h2>
        </div>
      
      </div>-->
@@ -203,8 +203,8 @@
 
 
     
-              <h1 class="govuk-heading-xl govuk-!-margin-bottom-8">About Joan</h1>
-            <!--<p class="govuk-body">This is based on Joan's assessment from 25 March 2024.</p>-->
+              <h1 class="govuk-heading-xl govuk-!-margin-bottom-8">About {{ popFirstName }}</h1>
+            <!--<p class="govuk-body">This is based on {{ popFirstName }}'s assessment from 25 March 2024.</p>-->
             </div>
           </div>
 
@@ -263,7 +263,7 @@
                             <td class="govuk-table__cell">Accommodation<br />
                                 
 
-                                <a href="/splan4/goal-1b" >Create goal</a></td>
+                                <a href="{{ scenarioBasePath }}/goal-1b" >Create goal</a></td>
                             <td class="govuk-table__cell govuk-table__cell--numeric highRosh">0</td>
                           </tr>
                           
@@ -419,10 +419,10 @@
               <div class="card-body card-ben-body">
                 <h1 class="govuk-heading-m">Accommodation</h1>
 
-                <p class="govuk-body ">Joan may be required to seek independent accommodation and there needs to be consideration made of the victim of her index offence, the need to protect her partner and their child and to minimise / prevent opportunities to frequent pro- offending peers. </p>
+                <p class="govuk-body ">{{ popFirstName }} may be required to seek independent accommodation and there needs to be consideration made of the victim of her index offence, the need to protect her partner and their child and to minimise / prevent opportunities to frequent pro- offending peers. </p>
                     <p class="govuk-body-s " style="color: #505a5f;font-size: 1rem;">Recorded 20 March 2024</p>
 
-             <p class="govuk-body"><a href="/splan4/goal-1b">Create an accommodation goal</a></p>
+             <p class="govuk-body"><a href="{{ scenarioBasePath }}/goal-1b">Create an accommodation goal</a></p>
           
               </div>
         </div>
@@ -478,7 +478,7 @@
                               <tr class="govuk-table__row">
                                 <td class="govuk-table__cell" style="width: 190px;">Accommodation
                                    </td>
-                                <td class="govuk-table__cell  "> <a href="/splan4/goal-1b" >Create goal</a></td>
+                                <td class="govuk-table__cell  "> <a href="{{ scenarioBasePath }}/goal-1b" >Create goal</a></td>
                               </tr>
                               <tr class="govuk-table__row">
                                 <td class="govuk-table__cell" style="width: 190px;">Alcohol

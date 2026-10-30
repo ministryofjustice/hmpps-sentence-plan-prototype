@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -106,7 +106,7 @@
           
           
           
-          <div class="backhome"><a href="home" class="govuk-back-link">Back to your cases</a></div>
+          <div class="backhome"><a href="{{ scenarioBasePath }}/home" class="govuk-back-link">Back to your cases</a></div>
           
           
           
@@ -235,7 +235,7 @@
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="tasks-med">Case tasks</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/tasks-med">Case tasks</a>
     </li>
 
     <!--<li class="moj-sub-navigation__item">

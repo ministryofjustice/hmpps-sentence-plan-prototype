@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -94,15 +94,15 @@
 
         <ul class="moj-primary-navigation__list">
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link" href="/splan5/index">About John</a>
+            <a class="moj-primary-navigation__link" href="{{ scenarioBasePath }}/index">About John</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"   href="/splan5/goals-overview">Goals</a>
+            <a class="moj-primary-navigation__link"   href="{{ scenarioBasePath }}/goals-overview">Goals</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"aria-current="page"   href="/splan5/plan-overview">Plan summary</a>
+            <a class="moj-primary-navigation__link"aria-current="page"   href="{{ scenarioBasePath }}/plan-overview">Plan summary</a>
           </li>
 
 
@@ -298,7 +298,7 @@
                     <ul class="hmpps-actions-block__list">
           
                       <li>
-                        <a href="/splan4/print-1" class="govuk-link govuk-link--no-visited-state" data-qa="add-case-note-action-link" referrerpolicy="no-referrer-when-downgrade">Print plan</a>
+                        <a href="{{ scenarioBasePath }}/print-1" class="govuk-link govuk-link--no-visited-state" data-qa="add-case-note-action-link" referrerpolicy="no-referrer-when-downgrade">Print plan</a>
                       </li>
           
           

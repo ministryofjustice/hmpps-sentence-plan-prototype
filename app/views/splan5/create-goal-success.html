@@ -75,7 +75,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -96,11 +96,11 @@
 
         <ul class="moj-primary-navigation__list">
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link" href="/splan5/index">About John</a>
+            <a class="moj-primary-navigation__link" href="{{ scenarioBasePath }}/index">About John</a>
           </li>
 
           <li class="moj-primary-navigation__item">
-            <a class="moj-primary-navigation__link"aria-current="page"   href="/splan5/plan-overview">John's plan</a>
+            <a class="moj-primary-navigation__link"aria-current="page"   href="{{ scenarioBasePath }}/plan-overview">John's plan</a>
           </li>
 
 
@@ -145,7 +145,7 @@
 
 
         
-<a href="/splan5/index" class="govuk-back-link">Back</a> 
+<a href="{{ scenarioBasePath }}/index" class="govuk-back-link">Back</a> 
         
 
 <div class="govuk-grid-row">
@@ -172,7 +172,7 @@
       },
       {
         text: 'Alcohol use',
-        href:'create-goal-alcohol'
+        href:(scenarioBasePath ~ "/create-goal-alcohol")
       },
       {
         text: 'Health and wellbeing',
@@ -184,7 +184,7 @@
       },
       {
         text: 'Thinking, behaviours and attitudes',
-        href:'create-goal-thinking'
+        href:(scenarioBasePath ~ "/create-goal-thinking")
       }
       ]
     }) }}
@@ -277,7 +277,7 @@
 
 
 
-                <a href="/splan5/goal-details.html" type="submit" class="govuk-button govuk-!-margin-top-6" data-module="govuk-button">
+                <a href="{{ scenarioBasePath }}/goal-details.html" type="submit" class="govuk-button govuk-!-margin-top-6" data-module="govuk-button">
                     Save and continue
                 </a>
 

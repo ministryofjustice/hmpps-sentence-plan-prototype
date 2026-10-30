@@ -43,12 +43,12 @@
           </h1>
           
           <div class="govuk-button-group" >
-            <form class="form" action="/splan5/create-goal" method="post">
+            <form class="form" action="{{ scenarioBasePath }}/create-goal" method="post">
               <button type="submit" class="govuk-button govuk-button--secondary" data-module="govuk-button ">
                 Create goal
               </button>
           </form>
-            <form class="form" action="/splan5/agree-plan" method="post">
+            <form class="form" action="{{ scenarioBasePath }}/agree-plan" method="post">
             <button type="submit" class="govuk-button" data-module="govuk-button">
               Agree plan
             </button>
@@ -69,7 +69,7 @@
   
           <ul class="moj-sub-navigation__list">
             <li class="moj-sub-navigation__item">
-              <a class="moj-sub-navigation__link"  href="plan-overview">Goals for now (4)</a>
+              <a class="moj-sub-navigation__link"  href="{{ scenarioBasePath }}/plan-overview">Goals for now (4)</a>
             </li>
         
             <li class="moj-sub-navigation__item">

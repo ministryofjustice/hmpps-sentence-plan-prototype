@@ -21,7 +21,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
       classes: "govuk-!-display-none-print",
       organisationLabel: {
         text: 'HMPPS',
-        href: '#'
+        href: '/index'
       },
       serviceLabel: {
         text: serviceName,
@@ -29,13 +29,11 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
       },
       navigation: {
         label: 'Account navigation',
+        classes: 'app-header-account',
         items: [{
-          text: 'Alexis Diaz',
+          html: '<span class="govuk-!-font-size-16">OASys account</span><br>' ~ (ppName | escape),
           href: '#',
           active: true
-        }, {
-          text: 'Sign out',
-          href: '#'
         }]
       }
     
@@ -61,7 +59,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
                 </div>
                 <div class="pdf-header__title">
                   <span>Ministry of Justice</span>
-                  <span>Sentence plan</span>
+                  <span>Assess and plan</span>
                 </div>
               </div>
               <div class="pdf-header__right">
@@ -77,6 +75,53 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     </div>
     {% endblock %}
   
+    {% block beforeContent %}
+      {{ super() }}
+      {% set showSupervisionChangeAlert = showPlanInformationAlerts and supervisionPackageChanged and data.postNroPlanConfirmed == "true" %}
+      {% set showUnsharedPlanAlert = showPlanInformationAlerts and scenarioBasePath == "/postNRO" and data.postNroPlanConfirmed == "true" and data.postNroPlanConfirmationHistory[0].contact == "no-answer" %}
+      {% if planJustConfirmed or showSupervisionChangeAlert or showUnsharedPlanAlert %}
+        <div class="app-plan-alerts">
+          {% from "moj/components/banner/macro.njk" import mojBanner %}
+          {% if planJustConfirmed %}
+            {{ mojBanner({
+              type: "success",
+              text: ("You confirmed the plan " ~ ("without" if data.postNroPlanConfirmationHistory[0].contact == "no-answer" else "with") ~ " " ~ popFirstName)
+            }) }}
+          {% endif %}
+          {% if showSupervisionChangeAlert and showUnsharedPlanAlert %}
+          {% set combinedConfirmationHtml %}
+            <h2 class="govuk-heading-m">Reconfirm the plan</h2>
+            <p class="govuk-!-margin-bottom-0"><a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/confirm-plan">Review and confirm the plan</a> again because:</p>
+            <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0 app-plan-alerts__reasons">
+              <li>{{ popFirstName }}&#8217;s supervision package changed on 5 August 2026</li>
+              <li>you confirmed the plan without {{ popFirstName }}</li>
+            </ul>
+          {% endset %}
+          {{ mojBanner({
+            type: "information",
+            html: combinedConfirmationHtml
+          }) }}
+          {% elif showSupervisionChangeAlert %}
+          {% set supervisionPackageChangeHtml %}
+            Joan&#8217;s supervision package changed on 2 August 2026. Check and <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/confirm-plan">reconfirm the plan</a> even if the plan has not changed.
+          {% endset %}
+          {{ mojBanner({
+            type: "information",
+            html: supervisionPackageChangeHtml
+          }) }}
+          {% elif showUnsharedPlanAlert %}
+          {% set unsharedPlanHtml %}
+            <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/confirm-plan">Reconfirm the plan</a> when you&#8217;ve shared it with {{ popFirstName }}.
+          {% endset %}
+          {{ mojBanner({
+            type: "information",
+            html: unsharedPlanHtml
+          }) }}
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endblock %}
+
     {% block footer %}
       {{ govukFooter({
         classes: 'govuk-!-display-none-print',

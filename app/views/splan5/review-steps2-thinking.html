@@ -42,7 +42,7 @@
 
 {{ govukBackLink({
   text: "Back",
-  href: "create-step1"
+  href: (scenarioBasePath ~ "/create-step1")
 }) }}
 
   <div class="govuk-grid-row">
@@ -102,7 +102,7 @@
               </div>
               <div class="govuk-grid-column-two-thirds-from-desktop">
 
-                <form action="/splan5/create-step2" method="post" novalidate>
+                <form action="{{ scenarioBasePath }}/create-step2" method="post" novalidate>
 
                   {{ govukButton({
                     text: "Add another step",
@@ -111,7 +111,7 @@
           
                 </form>
             
-              <form action="/splan5/review-date-thinking" method="post" novalidate>
+              <form action="{{ scenarioBasePath }}/review-date-thinking" method="post" novalidate>
 
                 {{ govukButton({
                   text: "Save and continue"

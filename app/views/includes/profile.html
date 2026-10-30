@@ -1,10 +1,14 @@
 
-    {% if print %}
-    <a href="#" id="print-button" class="govuk-link govuk-link--no-visited-state app-link-print govuk-!-display-none-print">Print and share</a>
+    {% if not hideProfileLinks %}
+    <ul class="app-link-list govuk-!-display-none-print">
+<li><a href="#" id="print-button" class="govuk-link govuk-link--no-visited-state app-link-print govuk-!-display-none-print">Return to OASys</a></li>
+    <li><a href="#" id="print-button" class="govuk-link govuk-link--no-visited-state app-link-print govuk-!-display-none-print">View previous versions</a></li>
+    
+    </ul>
     {% endif %}
 
     <div class="plan-header__subject-details">
-        <p class="plan-header__subject-details__title">Sam Smith</p>
+        <p class="plan-header__subject-details__title">{{ popName }}</p>
         <dl class="plan-header__subject-details__identifiers">
             <div>
                 <dt>CRN:</dt>

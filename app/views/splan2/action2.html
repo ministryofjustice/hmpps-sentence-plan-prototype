@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -159,7 +159,7 @@
   
   <div class="backhome"><a href="javascript: history.go(-1)" class="govuk-back-link">Back</a></div>
 
-  <form class="form" action="action3" method="post">
+  <form class="form" action="{{ scenarioBasePath }}/action3" method="post">
    
   
       <fieldset class="govuk-fieldset" aria-describedby="contact-hint">

@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -167,7 +167,7 @@
           <div class="card-body">
             
             <h3 class="govuk-heading-s">Practitioner name</h3>
-            <p>Alexis Rush</p>
+            <p>{{ ppName }} Rush</p>
             
             <h3 class="govuk-heading-s">Note</h3>
            <p>Luis wants to find a job so they can feel more confident. have more money and develop their skills.</p>
@@ -178,7 +178,7 @@
         <div class="govuk-form-group mt50" style="border-top: 1px solid #000; padding-top: 40px;">
           
           
-          <form class="form" action="objectives2" method="post">
+          <form class="form" action="{{ scenarioBasePath }}/objectives2" method="post">
             
             
           <fieldset class="govuk-fieldset" aria-describedby="contact-hint">

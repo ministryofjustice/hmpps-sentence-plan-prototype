@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -174,7 +174,7 @@
         <div class="govuk-form-group mt50" >
           
           
-          <form class="form" action="objectives2" method="post">
+          <form class="form" action="{{ scenarioBasePath }}/objectives2" method="post">
             
             
            <div class="govuk-form-group">
@@ -210,7 +210,7 @@
           </form>
         </div>
         
-        <a href="objectivesData" class="govuk-button" data-module="govuk-button">
+        <a href="{{ scenarioBasePath }}/objectivesData" class="govuk-button" data-module="govuk-button">
           Save and continue
         </a>
         

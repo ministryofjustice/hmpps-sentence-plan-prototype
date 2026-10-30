@@ -15,7 +15,7 @@
       <div class="profile-banner-plan profileFIlters">
         <ul class="govuk-list govuk-!-margin-bottom-0">
            <li class="govuk-body govuk-!-font-size-19" style="padding-top: 8px;">
-             <strong>Sam Smith</strong>
+             <strong>{{ popName }}</strong>
            </li>
           <li style="padding-top: 8px;">CRN: Z804100</li>
           <li style="padding-top: 8px;">PNC: 2017/123400000H</li>
@@ -23,15 +23,15 @@
         </ul>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 40px;">
-          <h1 class="govuk-heading-l govuk-!-margin-bottom-0">Sam's plan</h1>
+          <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ popFirstName }}'s plan</h1>
           
           <div class="govuk-button-group govuk-!-margin-bottom-0">
-            <form class="form" action="/splan6/create-goal" method="get">
+            <form class="form" action="{{ scenarioBasePath }}/create-goal" method="get">
               <button type="submit" class="govuk-button govuk-button--secondary govuk-!-margin-bottom-0" data-module="govuk-button">
                 Create goal
               </button>
             </form>
-            <form class="form" action="/splan6/agree-plan" method="post">
+            <form class="form" action="{{ scenarioBasePath }}/agree-plan" method="post">
             <button type="submit" class="govuk-button govuk-!-margin-bottom-0" data-module="govuk-button">
               Agree plan
             </button>
@@ -42,12 +42,12 @@
     
       {{ mojBanner({
         type: 'success',
-        text: 'You added a goal to Sam’s plan',
+        text: ("You added a goal to " ~ popFirstName ~ "’s plan"),
         iconFallbackText: 'Success'
       }) }}
 
       <p>
-        Add steps to the goals Sam is working on now. You can then agree the plan with Sam.
+        Add steps to the goals {{ popFirstName }} is working on now. You can then agree the plan with {{ popFirstName }}.
       </p>
 
       <nav class="moj-sub-navigation mb40" aria-label="Sub navigation">
@@ -56,7 +56,7 @@
             <a class="moj-sub-navigation__link" aria-current="page" href="#">Goals to work on now ({{ GOALS_DATA.length }})</a>
           </li>
           <li class="moj-sub-navigation__item">
-            <a class="moj-sub-navigation__link" href="plan-overview-later">Future goals ({{ GOALS_FOR_LATER_DATA.length }})</a>
+            <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/plan-overview-later">Future goals ({{ GOALS_FOR_LATER_DATA.length }})</a>
           </li>
         </ul>
       </nav>

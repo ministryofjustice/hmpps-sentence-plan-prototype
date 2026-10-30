@@ -1058,6 +1058,30 @@ margin-bottom: 20px;
 	}
 }*/
 
+.app-numbered-goals {
+	counter-reset: plan-goal;
+	list-style: none;
+	padding-left: 0;
+
+	> li {
+		counter-increment: plan-goal;
+		display: grid;
+		grid-template-columns: 1em minmax(0, 1fr);
+		column-gap: govuk-spacing(2);
+		align-items: start;
+
+		&::before {
+			content: counter(plan-goal) ".";
+			text-align: right;
+			@include govuk-responsive-padding(4, "top");
+		}
+
+		> .govuk-summary-card {
+			min-width: 0;
+		}
+	}
+}
+
 .govuk-summary-card--no-pad {
 		border: unset;
 

@@ -1,0 +1,56 @@
+{% extends "layouts/main.html" %}
+{% set unagreedPlan = true %}
+{% set mainClasses = "app-main-wrapper" %}
+{% set pageName = ("Error: " if areaOfNeedError else "") ~ "Create a goal with " ~ popFirstName %}
+
+{% block main %}
+  {% include "../../includes/primary-nav.html" %}
+  {{ super() }}
+{% endblock %}
+
+{% block content %}
+  <div class="plan-header">
+    {% include "../../includes/profile.html" %}
+  </div>
+
+  {{ govukBackLink({
+    text: "Back",
+    href: scenarioBasePath ~ "/plan-overview"
+  }) }}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if areaOfNeedError %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: [
+            {
+              text: areaOfNeedError,
+              href: "#area-of-need"
+            }
+          ]
+        }) }}
+      {% endif %}
+
+      <h1 class="govuk-heading-l">Create a goal with {{ popFirstName }}</h1>
+
+      <form method="post" action="{{ scenarioBasePath }}/area-of-need">
+        {{ govukRadios({
+          idPrefix: "area-of-need",
+          name: "area-of-need",
+          value: data['area-of-need'],
+          fieldset: {
+            legend: {
+              text: "What is the area of need?",
+              classes: "govuk-fieldset__legend--m"
+            }
+          },
+          errorMessage: { text: areaOfNeedError } if areaOfNeedError,
+          items: areaOfNeedItems
+        }) }}
+
+        {{ govukButton({ text: "Continue" }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

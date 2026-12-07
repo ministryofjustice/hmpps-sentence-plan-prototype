@@ -1,0 +1,233 @@
+{% set unagreedPlan = true %}
+{% set mainClasses = "app-main-wrapper" %}
+{% extends "layouts/main.html" %} {% block pageTitle %}{% if stepErrors.length %}Error: {% endif %}Question page template –
+{{ serviceName }} – GOV.UK Prototype Kit {% endblock %}
+{% block main %}
+{% include "../../includes/primary-nav.html" %}
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+
+
+<!-- plan header start -->
+<div class="plan-header">
+  <!-- profile start -->
+  {% include "../../includes/profile.html" %}
+  <!-- profile end -->
+</div>
+<!-- plan header end -->
+
+<a href="{{ scenarioBasePath }}/{{ 'goal/' ~ GOAL_DATA.id ~ '/update-goal' if editingSteps else 'goal-details' }}" class="govuk-back-link">Back</a>
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if stepErrors.length %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: stepErrors
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">
+      {{ "Add or change steps for" if editingSteps else "Add steps to" }} {{ popFirstName }}'s goal
+    </h1>
+
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        {% if GOAL_DATA.needArea == "Thinking, behaviours and attitudes" %}
+          {% include "../../includes/info-from-assessment-thinking.html" %}
+        {% elif GOAL_DATA.needArea == "Finance" %}
+          {% include "../../includes/info-from-assessment-finance.html" %}
+        {% else %}
+          {% include "../../includes/info-from-assessment.html" %}
+        {% endif %}
+      </div>
+    </div>
+
+    {% set goalContextHtml %}
+      Area of need: {{ GOAL_DATA.needArea }}<br>
+      {% if GOAL_DATA.relatedNeedAreas.length > 0 %}
+        Also relates to: {{ GOAL_DATA.relatedNeedAreas | join(', ') }}<br>
+      {% endif %}
+      Goal: {{ GOAL_DATA.goalObjective }}
+    {% endset %}
+    {{ govukInsetText({ html: goalContextHtml }) }}
+
+    {% set rows = stepRows or [{ index: 0, who: "", step: "", stepStatus: "not-started" }] %}
+    {% macro stepRow(row, showDivider) %}
+      <div id="{{ row.index }}" class="govuk-grid-row" data-step-row>
+        <div class="govuk-grid-column-full">
+          {% if showDivider %}
+            <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-3" data-step-divider>
+          {% endif %}
+          <div class="govuk-grid-row app-step-fields">
+            <div class="govuk-grid-column-one-quarter app-step-field">
+              {{ govukSelect({
+                id: "who" ~ row.index,
+                name: "who" ~ row.index,
+                label: { text: "Who will do the step?", classes: "govuk-visually-hidden" },
+                errorMessage: { text: row.whoError } if row.whoError,
+                items: [
+                  { value: "", text: "Select who", disabled: true, selected: row.who == "" or row.whoError },
+                  { value: popFirstName, text: popFirstName, selected: row.who == popFirstName },
+                  { value: "Probation practitioner", text: "Probation practitioner", selected: row.who == "Probation practitioner" },
+                  { value: "Programme staff", text: "Programme staff", selected: row.who == "Programme staff" },
+                  { value: "Partnership agency", text: "Partnership agency", selected: row.who == "Partnership agency" },
+                  {
+                    value: "Commissioned rehabilitative services (CRS) provider",
+                    text: "Commissioned rehabilitative services (CRS) provider",
+                    selected: row.who == "Commissioned rehabilitative services (CRS) provider"
+                  },
+                  {
+                    value: "Someone else (include who in the step)",
+                    text: "Someone else (include who in the step)",
+                    selected: row.who == "Someone else (include who in the step)"
+                  }
+                ]
+              }) }}
+            </div>
+            <div class="govuk-grid-column-one-half app-step-field">
+              {{ govukTextarea({
+                id: "step" ~ row.index,
+                name: "step" ~ row.index,
+                rows: 1,
+                classes: "app-step-textarea govuk-!-margin-bottom-2",
+                label: { text: "What should they do to achieve the goal?", classes: "govuk-visually-hidden" },
+                value: row.step,
+                errorMessage: { text: row.stepError } if row.stepError
+              }) }}
+            </div>
+            <div class="govuk-grid-column-one-quarter app-step-field">
+              <div class="app-step-status govuk-!-margin-bottom-3">
+                {{ govukSelect({
+                  id: "step-status-" ~ row.index,
+                  name: "step-status-" ~ row.index,
+                  classes: "govuk-!-width-full",
+                  label: { text: "Status", classes: "govuk-visually-hidden" },
+                  formGroup: { classes: "govuk-!-margin-bottom-0" },
+                  items: [
+                    { value: "not-started", text: "Not started", selected: row.stepStatus == "not-started" },
+                    { value: "in-progress", text: "In progress", selected: row.stepStatus == "in-progress" },
+                    { value: "completed", text: "Completed", selected: row.stepStatus == "completed" },
+                    { value: "cannot-be-done-yet", text: "Cannot be done yet", selected: row.stepStatus == "cannot-be-done-yet" },
+                    { value: "no-longer-required", text: "No longer needed", selected: row.stepStatus == "no-longer-required" }
+                  ]
+                }) }}
+                <a class="govuk-link govuk-link--no-visited-state" href="#" data-step-action onclick="removeRowById({{ row.index }}); return false;">Remove<span class="govuk-visually-hidden"> step</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endmacro %}
+
+    <form method="post">
+      <div class="app-htmlformrow">
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-one-quarter">
+            <span class="govuk-label govuk-!-font-weight-bold">
+              Who will do the step?
+            </span>
+          </div>
+          <div class="govuk-grid-column-one-half">
+            <span class="govuk-label govuk-!-font-weight-bold">
+              What should they do to achieve the goal?
+            </span>
+          </div>
+          <div class="govuk-grid-column-one-quarter">
+            <span class="govuk-label govuk-!-font-weight-bold">
+              Status
+            </span>
+          </div>
+        </div>
+        <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-top-2 govuk-!-margin-bottom-3">
+        {% for row in rows %}
+          {{ stepRow(row, not loop.first) }}
+        {% endfor %}
+      </div>
+
+      <script>
+        var count = Math.max(...Array.from(document.querySelectorAll('[data-step-row]'), row => Number(row.id)));
+
+        function updateStepRows() {
+          const rows = document.querySelectorAll('[data-step-row]');
+          rows.forEach((row, index) => {
+            const divider = row.querySelector('[data-step-divider]');
+            if (divider && index === 0) divider.remove();
+            row.querySelector('[data-step-action]').innerHTML =
+              `${rows.length === 1 ? 'Clear' : 'Remove'}<span class="govuk-visually-hidden"> step ${index + 1}</span>`;
+            const whoErrorLink = document.querySelector(`.govuk-error-summary a[href="#who${row.id}"]`);
+            const stepErrorLink = document.querySelector(`.govuk-error-summary a[href="#step${row.id}"]`);
+            if (whoErrorLink) whoErrorLink.textContent = `Select who will do step ${index + 1}`;
+            if (stepErrorLink) stepErrorLink.textContent = `Enter details for step ${index + 1}`;
+          });
+          const summary = document.querySelector('.govuk-error-summary');
+          if (summary) {
+            summary.querySelectorAll('li').forEach(item => {
+              const fieldId = item.querySelector('a').getAttribute('href').slice(1);
+              if (!document.getElementById(fieldId)) item.remove();
+            });
+            if (!summary.querySelector('li')) {
+              summary.remove();
+              document.title = document.title.replace(/^Error:\s*/, '');
+            }
+          }
+        }
+
+        function removeRowById(id) {
+          const rows = Array.from(document.querySelectorAll('[data-step-row]'));
+          const element = document.getElementById(id);
+          if (!element || !rows.includes(element)) {
+            alert(`Step row "${id}" not found.`);
+            return;
+          }
+
+          if (rows.length === 1) {
+            element.querySelector('select[name^="who"]').selectedIndex = 0;
+            element.querySelector('textarea').value = '';
+            element.querySelector('select[name^="step-status-"]').value = 'not-started';
+            element.querySelector('select[name^="who"]').focus();
+            return;
+          }
+
+          const index = rows.indexOf(element);
+          element.remove();
+          updateStepRows();
+          const remainingRows = document.querySelectorAll('[data-step-row]');
+          remainingRows[Math.min(index, remainingRows.length - 1)].querySelector('[data-step-action]').focus();
+        }
+
+        function addHtmlLines() {
+          const rows = document.querySelectorAll('[data-step-row]');
+          var targetContainer = rows[rows.length - 1];
+          count++ // add one to number of rows
+            var htmlContent = `{{ stepRow({ index: "${count}", who: "", step: "", stepStatus: "not-started" }, true) }}`;
+
+            targetContainer.insertAdjacentHTML('afterend', htmlContent);
+            updateStepRows();
+            document.getElementById("who" + count).focus() // switch focus to the label for the first element
+
+        }
+
+        updateStepRows();
+      </script>
+
+      <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-3">
+
+      <button type="button" class="govuk-button govuk-button--secondary" data-module="govuk-button" onclick="addHtmlLines()">
+        Add another step
+      </button>
+
+      <div>
+        <button class="govuk-button" type="submit" name="action" value="save">
+          Save and continue
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

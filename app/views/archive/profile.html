@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -106,7 +106,7 @@
           
           
           
-          <div class="backhome"><a href="home" class="govuk-back-link">Back to your cases</a></div>
+          <div class="backhome"><a href="{{ scenarioBasePath }}/home" class="govuk-back-link">Back to your cases</a></div>
           
           
           
@@ -253,15 +253,15 @@
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="tasks">Case tasks</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/tasks">Case tasks</a>
     </li>
     
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="summary">Case details</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/summary">Case details</a>
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="notes">Notes <span id="notifications" class="moj-notification-badge secondary-badge">2</span></a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/notes">Notes <span id="notifications" class="moj-notification-badge secondary-badge">2</span></a>
     </li>
 
   </ul>
@@ -288,7 +288,7 @@
       <div class="moj-timeline__header">
         <h2 class="moj-timeline__title">Case note added</h2>
   
-        <p class="moj-timeline__byline">by Alexis Diaz</p>
+        <p class="moj-timeline__byline">by {{ ppName }}</p>
   
       </div>
   
@@ -310,7 +310,7 @@
       <div class="moj-timeline__header">
         <h2 class="moj-timeline__title">Task: Capture self-assessment started</h2>
   
-        <p class="moj-timeline__byline">by Alexis Diaz</p>
+        <p class="moj-timeline__byline">by {{ ppName }}</p>
   
       </div>
   
@@ -329,7 +329,7 @@
       <div class="moj-timeline__header">
         <h2 class="moj-timeline__title">Task: Deliver initial appointment completed</h2>
   
-        <p class="moj-timeline__byline">by Alexis Diaz</p>
+        <p class="moj-timeline__byline">by {{ ppName }}</p>
   
       </div>
   
@@ -347,7 +347,7 @@
       <div class="moj-timeline__header">
         <h2 class="moj-timeline__title">Task: Deliver initial appointment started</h2>
   
-        <p class="moj-timeline__byline">by Alexis Diaz</p>
+        <p class="moj-timeline__byline">by {{ ppName }}</p>
   
       </div>
   
@@ -364,7 +364,7 @@
     <div class="moj-timeline__item">
   
       <div class="moj-timeline__header">
-        <h2 class="moj-timeline__title">Case re-assigned to Alexis Diaz</h2>
+        <h2 class="moj-timeline__title">Case re-assigned to {{ ppName }}</h2>
   
         <p class="moj-timeline__byline">by Mohammed Barnes</p>
   

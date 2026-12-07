@@ -1,0 +1,29 @@
+<div class="plan-header">
+  {% include "includes/profile.html" %}
+
+  <div class="plan-header__extended">
+    <div class="plan-header__extended__title">
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ popFirstName }}'s plan</h1>
+    </div>
+    <div class="moj-button-menu">
+      <div class="moj-button-menu__wrapper">
+        <a href="#" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+          Print all goals
+        </a>
+        <a href="{{ scenarioBasePath }}/create-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+          Create goal
+        </a>
+        <a href="{{ scenarioBasePath }}/confirm-plan" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+          {% if data.postNroPlanConfirmed == "true" %}Reconfirm plan{% else %}Confirm plan{% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p>
+  Last updated on {{ lastUpdatedDate }} by {{ ppName }}.<br />
+  {% if data.postNroPlanConfirmed == "true" %}
+    Last confirmed on {{ data.postNroPlanConfirmedDate }} by {{ ppName }}{% if data.postNroPlanConfirmationHistory[0].contact == "yes-agree" or data.postNroPlanConfirmationHistory[0].contact == "no-agree" %} and {{ popFirstName }}{% endif %}.<br />
+  {% endif %}
+</p>

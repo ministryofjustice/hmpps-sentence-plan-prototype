@@ -1,0 +1,190 @@
+{% extends "layouts/main.html" %}
+{% set unagreedPlan = true %}
+{% set mainClasses = "app-main-wrapper" %}
+{% set hideProfileLinks = true %}
+{% block pageTitle %}
+  {% if contactError or notesError %}Error: {% endif %}{{ popFirstName }}'s plan – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block main %}
+  {% include "../includes/primary-nav-plan.html" %}
+  {{ super() }}
+{% endblock %}
+
+
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+
+
+      <!-- plan header start -->
+    <div class="plan-header">
+      <!-- profile start -->
+      {% include "../includes/profile.html" %}
+      <!-- profile end -->
+    </div>
+    <!-- plan header end -->
+
+    <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
+
+    {% if contactError or notesError %}
+      {% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{
+          text: contactError,
+          href: "#contact"
+        }] if contactError else [{
+          text: notesError,
+          href: "#" ~ notesErrorId
+        }]
+      }) }}
+    {% endif %}
+
+  <form class="form app-confirmation-form" action="{{ scenarioBasePath }}/plan-overview" method="post">
+
+        {% set yesAgreeHtml %}
+
+        {{ govukTextarea({
+          name: "moreDetail1",
+          id: "more-detail1",
+          rows: "3",
+          value: formValues.moreDetail1,
+          errorMessage: { text: notesError } if notesErrorId == "more-detail1",
+          attributes: { "aria-required": "true" },
+          label: {
+            text: ("Add notes - include " ~ popFirstName ~ "'s views")
+          }
+        }) }}
+        {% endset -%}
+        
+        {% set noAgreeHtml %}
+
+        {{ govukTextarea({
+          name: "moreDetail2",
+          id: "more-detail2",
+          rows: "3",
+          value: formValues.moreDetail2,
+          errorMessage: { text: notesError } if notesErrorId == "more-detail2",
+          attributes: { "aria-required": "true" },
+          label: {
+            text: ("Add notes - include " ~ popFirstName ~ "'s views")
+          }
+        }) }}
+        {% endset -%}
+      
+        {% set noanswerHtml %}
+        {{ govukTextarea({
+          name: "moreDetail3",
+          id: "more-detail3",
+          rows: "3",
+          value: formValues.moreDetail3,
+          errorMessage: { text: notesError } if notesErrorId == "more-detail3",
+          attributes: { "aria-required": "true" },
+          label: {
+            text: ("Explain why you have not shared the plan with " ~ popFirstName)
+          }
+        }) }}
+        {% endset -%}
+        
+        {{ govukRadios({
+          name: "contact",
+          idPrefix: "contact",
+          value: formValues.contact,
+          errorMessage: { text: contactError } if contactError,
+          fieldset: {
+            legend: {
+              text: ("Have you " ~ ("reshared" if data.postNroPlanConfirmed == "true" else "shared") ~ " this plan with " ~ popFirstName ~ "?"),
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: ""
+          },
+          items: [
+            {
+              value: "yes-agree",
+              text: ("Yes, " ~ popFirstName ~ " agrees with all the goals"),
+              conditional: {
+                html: yesAgreeHtml
+              }
+            },
+            {
+              value: "no-agree",
+              text: ("Yes, but " ~ popFirstName ~ " does not agree with all the goals"),
+              conditional: {
+                html: noAgreeHtml
+              }
+            },
+            {
+              divider: "or"
+            },
+            {
+              value: "no-answer",
+              text: "No",
+              conditional: {
+                html: noanswerHtml
+              }
+            }
+          ]
+        }) }}
+<!-- additional notes section -->
+ <!--
+        <div class="govuk-form-group govuk-character-count" data-module="govuk-character-count" data-maxlength="250">
+          <h2 class="govuk-label-wrapper">
+            <label class="govuk-label govuk-label--m" for="with-hint">Add any notes (optional)</label>
+          </h2>
+          <textarea class="govuk-textarea govuk-js-character-count" id="with-hint" name="withHint" rows="3" aria-describedby="with-hint-info with-hint-hint"></textarea>
+          
+        </div>
+        -->
+        <!-- end additional notes section -->
+
+  {% if data.postNroPlanConfirmed == "true" %}
+    {% set confirmations = data.postNroPlanConfirmationHistory %}
+    {% if not confirmations.length and data.postNroPlanConfirmedDate %}
+      {% set confirmations = [{ date: data.postNroPlanConfirmedDate }] %}
+    {% endif %}
+    <details class="govuk-details app-confirmation-history govuk-!-margin-top-4">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+          <span class="app-confirmation-history__show">Show confirmation history</span>
+          <span class="app-confirmation-history__hide">Hide confirmation history</span>
+        </span>
+      </summary>
+      <div class="moj-timeline govuk-!-margin-top-4">
+        {% for confirmation in confirmations %}
+          <div class="moj-timeline__item">
+            <div class="moj-timeline__header">
+              <h2 class="moj-timeline__title">{% if confirmation.contact == "yes-agree" or confirmation.contact == "no-agree" %}Plan confirmed with {{ popFirstName }}{% elif confirmation.contact == "no-answer" %}Plan confirmed without {{ popFirstName }}{% else %}Plan confirmed{% endif %}</h2>
+              <p class="moj-timeline__byline">by {{ ppName }}</p>
+            </div>
+            <p class="moj-timeline__date">
+              {% if confirmation.timestamp %}
+                <time datetime="{{ confirmation.timestamp }}">{{ confirmation.date }}</time>
+              {% else %}
+                {{ confirmation.date }}
+              {% endif %}
+            </p>
+            {% if confirmation.notes %}
+              <div class="moj-timeline__description">
+                <p>Notes: {{ confirmation.notes }}</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+
+        {{ govukButton({
+          text: "Reconfirm plan" if data.postNroPlanConfirmed == "true" else "Confirm plan",
+          name: "confirmPlan",
+          value: "true"
+        }) }}
+  </form>
+
+  {% include "../includes/print-js.html" %}
+{% endblock %}

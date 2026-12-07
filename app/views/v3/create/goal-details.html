@@ -1,0 +1,149 @@
+{% extends "layouts/main.html" %}
+{% set unagreedPlan = true %}
+{% set mainClasses = "app-main-wrapper" %}
+{% set goalValues = goalFormValues or data %}
+{% block pageTitle %}
+ {{ "Update" if isUpdatingGoal else "Create" }} goal for {{ areaOfNeed }} – {{ serviceName }} – HMPPS
+{% endblock %}
+
+{% block main %}
+    {% include "../../includes/primary-nav.html" %}
+    {{ super() }}
+    <script src="/public/javascripts/auto.js"></script>
+    <script src="/public/javascripts/datepicker.js"></script>
+    <script src="/public/javascripts/goals-{{ goalSuggestions }}.js"></script>
+{% endblock %}
+
+{% block content %}
+
+    <!-- plan header start -->
+    <div class="plan-header">
+      <!-- profile start -->
+      {% include "../../includes/profile.html" %}
+      <!-- profile end -->
+    </div>
+    <!-- plan header end -->
+
+    <a href="{{ scenarioBasePath }}/{{ 'goal/' ~ GOAL_DATA.id ~ '/update-goal' if isUpdatingGoal else 'create-goal' }}" class="govuk-back-link">Back</a>
+
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+            <h1 class="govuk-heading-l">
+                {{ "Update" if isUpdatingGoal else "Create" }} a goal with {{ popFirstName }}
+            </h1>
+
+            {% if areaOfNeed == "Accommodation" %}
+                {% include "../../includes/info-from-assessment.html" %}
+            {% elif areaOfNeed == "Thinking, behaviours and attitudes" %}
+                {% include "../../includes/info-from-assessment-thinking.html" %}
+            {% else %}
+                {% include "../../includes/info-from-assessment-finance.html" %}
+            {% endif %}
+
+            <form method="post" action="{{ scenarioBasePath }}/{{ 'goal/' ~ GOAL_DATA.id ~ '/update-goal-details' if isUpdatingGoal else 'create-goal' }}">
+                <input hidden name="needArea" value="{{ areaOfNeed }}">
+                <div class="govuk-form-group goal">
+                    <label class="govuk-label govuk-label--m" for="goalObjective">What goal should {{ popFirstName }} try to achieve?</label>
+                    <div id="goalObjective-hint" class="govuk-hint govuk-!-margin-bottom-2">
+                        Search for a suggested goal or enter your own. Add one goal at a time.
+                    </div>
+                    <div id="goalObjective" data-default-value="{{ goalValues.goalObjective }}"></div>
+                </div>
+
+                {% set areaOfNeedHtml %}
+                    Area of need: {{ areaOfNeed }}
+                    {% if not isUpdatingGoal %}
+                        <br><a href="{{ scenarioBasePath }}/create-goal" class="govuk-link">Change area of need</a>
+                    {% endif %}
+                {% endset %}
+                {{ govukInsetText({ html: areaOfNeedHtml }) }}
+
+                {% set yesHtml %}
+                    {{ govukCheckboxes({
+                        name: "relatedNeedAreas",
+                        fieldset: {
+                            legend: {
+                                text: "Select all that apply",
+                                isPageHeading: false,
+                                classes: ""
+                            }
+                        },
+                        items: relatedNeedAreaItems
+                    }) }}
+                {% endset %}
+
+                {{ govukRadios({
+                    name: "hasRelatedNeed",
+                    value: goalValues.hasRelatedNeed,
+                    fieldset: {
+                        legend: {
+                            text: "Is this goal related to any other area of need?",
+                            isPageHeading: false,
+                            classes: "govuk-fieldset__legend--m"
+                        }
+                    },
+                    items: [
+                        { value: "Yes", text: "Yes", conditional: { html: yesHtml } },
+                        { value: "No", text: "No" }
+                    ]
+                }) }}
+
+                {% set targetDateHtml %}
+                    {% set dateHtml %}
+                        {%- from "../../includes/datepicker.html" import hmppsDatePicker -%}
+                        {{ hmppsDatePicker({
+                            id: "datePicker",
+                            name: "datePicker",
+                            value: goalValues.datePicker,
+                            classes: "govuk-input--width-10",
+                            hint: { text: "For example, 31/3/2023." },
+                            label: { text: "Select a date", classes: "govuk-fieldset__legend--s" }
+                        }) }}
+                    {% endset %}
+
+                    {{ govukRadios({
+                        name: "date",
+                        value: goalValues.date,
+                        fieldset: {
+                            legend: {
+                                text: ("When should " ~ popFirstName ~ " aim to achieve this goal?"),
+                                isPageHeading: false,
+                                classes: "govuk-fieldset__legend--m"
+                            }
+                        },
+                        items: [
+                            { value: "by 8 October 2024", text: "In 3 months (8 October 2024)" },
+                            { value: "by 8 January 2025", text: "In 6 months (8 January 2025)" },
+                            { value: "by 8 July 2025", text: "In 12 months (8 July 2025)" },
+                            { divider: "or" },
+                            { value: "custom", text: "Set another date", conditional: { html: dateHtml } }
+                        ]
+                    }) }}
+                {% endset %}
+
+                {{ govukRadios({
+                    name: "isActiveGoal",
+                    value: goalValues.isActiveGoal,
+                    fieldset: {
+                        legend: {
+                            text: ("Can " ~ popFirstName ~ " start working on this goal now?"),
+                            isPageHeading: false,
+                            classes: "govuk-fieldset__legend--m"
+                        }
+                    },
+                    items: [
+                        { value: "Yes", text: "Yes", conditional: { html: targetDateHtml } },
+                        { value: "No", text: "No, it is a future goal" }
+                    ]
+                }) }}
+
+                {% if isUpdatingGoal %}
+                    {{ govukButton({ text: "Save goal" }) }}
+                {% else %}
+                    <button type="submit" name="action" value="add-steps" class="govuk-button govuk-!-margin-top-" data-module="govuk-button">Add steps</button>
+                    <button type="submit" name="action" value="skip-steps" class="govuk-button govuk-button--secondary govuk-!-margin-top-" data-module="govuk-button">Save without steps</button>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -73,7 +73,7 @@
   navigation: {
     label: 'Account navigation',
     items: [{
-      text: 'Alexis Diaz',
+      text: ppName,
       href: '#',
       active: true
     }, {
@@ -106,7 +106,7 @@
           
           
           
-          <div class="backhome"><a href="home" class="govuk-back-link">Back to your cases</a></div>
+          <div class="backhome"><a href="{{ scenarioBasePath }}/home" class="govuk-back-link">Back to your cases</a></div>
           
           
           
@@ -249,15 +249,15 @@
 
   <ul class="moj-sub-navigation__list">
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="profile">Timeline</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/profile">Timeline</a>
     </li>
 
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="tasks">Case tasks</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/tasks">Case tasks</a>
     </li>
     
     <li class="moj-sub-navigation__item">
-      <a class="moj-sub-navigation__link" href="summary">Case details</a>
+      <a class="moj-sub-navigation__link" href="{{ scenarioBasePath }}/summary">Case details</a>
     </li>
 
     <li class="moj-sub-navigation__item">
@@ -290,7 +290,7 @@
         12 May 2023 at 2:40pm
       </time>
       <h2 class="govuk-heading-s">
-        Alexis Diaz
+        {{ ppName }}
       <span>&ndash; Probation Practitioner</span>
     </h2>
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vel condimentum sem, ut blandit sapien. Duis blandit dignissim pellentesque. Quisque dignissim vestibulum diam, id luctus libero mollis ut.</p>

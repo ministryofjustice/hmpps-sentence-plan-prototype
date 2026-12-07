@@ -4,7 +4,7 @@
 
 Create a [Gov.UK Prototype Kit] website, hosted on the [MoJ Cloud Platform].
 
-In addition to the protype kit v12.1.0, this repository contains Cloud Platform related files to run the website:
+In addition to GOV.UK Prototype Kit, this repository contains Cloud Platform related files to run the website:
 
 **Files to build a docker image to run the prototype site**
 
@@ -14,11 +14,11 @@ In addition to the protype kit v12.1.0, this repository contains Cloud Platform 
 
 **Local Development**
 
-Run the command ```npm start``` and open http://localhost:3000 in a web browser.
+Use Node.js 22 or later. Run the command ```npm start``` and open http://localhost:3000 in a web browser.
 
 **Updating Protype Kit**
 
-To update protype kit in this repository see the [update guide](https://govuk-prototype-kit.herokuapp.com/docs/updating-the-kit).
+To update the Prototype Kit in this repository see the [update guide](https://prototype-kit.service.gov.uk/update-to-latest-version/).
 
 ## Usage
 

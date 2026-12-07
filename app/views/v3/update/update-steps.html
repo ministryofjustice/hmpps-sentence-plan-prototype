@@ -1,7 +1,7 @@
 {% extends "layouts/main.html" %} {% block pageTitle %} Question page template –
 {{ serviceName }} – GOV.UK Prototype Kit {% endblock %} 
 {% block main %}
-{% include "../includes/primary-nav.html" %}
+{% include "../../includes/primary-nav.html" %}
 {{ super() }}
 <script src="/public/javascripts/auto.js"></script>
 <script src="/public/javascripts/datepicker.js"></script>
@@ -110,8 +110,8 @@
 {% block content %}
 
 
-{% include "../includes/profile-banner.html" %}
-{%- from "../includes/datepicker.html" import hmppsDatePicker -%}
+{% include "../../includes/profile-banner.html" %}
+{%- from "../../includes/datepicker.html" import hmppsDatePicker -%}
 <a href="{{ scenarioBasePath }}/update-goal" class="govuk-back-link">Back</a> 
 
 
@@ -125,11 +125,11 @@
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
         {% if data.needArea == "Thinking, behaviours and attitudes" %}
-          {% include "../includes/info-from-assessment-thinking.html" %}
+          {% include "../../includes/info-from-assessment-thinking.html" %}
         {% elif data.needArea == "Finance" %}
-          {% include "../includes/info-from-assessment-finance.html" %}
+          {% include "../../includes/info-from-assessment-finance.html" %}
         {% else %}
-          {% include "../includes/info-from-assessment.html" %}
+          {% include "../../includes/info-from-assessment.html" %}
         {% endif %}
       </div>
     </div>

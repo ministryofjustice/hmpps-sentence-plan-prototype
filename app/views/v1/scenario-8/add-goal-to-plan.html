@@ -4,7 +4,7 @@
 
 
 {% block main %}
-    {% include "../includes/primary-nav-plan.html" %}
+    {% include "../../includes/primary-nav-plan.html" %}
     {{ super() }}
     <script src="/public/javascripts/datepicker.js"></script>
 {% endblock %}
@@ -13,7 +13,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    {% include "../includes/profile-banner.html" %}
+    {% include "../../includes/profile-banner.html" %}
     <a href="{{ scenarioBasePath }}/plan-overview-removed" class="govuk-back-link">Back</a>
   </div>
 </div>
@@ -115,7 +115,7 @@
 
             <div id="toggleDiv" aria-hidden="true">
                 {% set dateHtml %}
-                {%- from "../includes/datepicker.html" import hmppsDatePicker -%}
+                {%- from "../../includes/datepicker.html" import hmppsDatePicker -%}
                 {{ hmppsDatePicker({
                 id: "datePicker",
                 name: "datePicker",

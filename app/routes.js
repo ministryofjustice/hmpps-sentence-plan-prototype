@@ -10,24 +10,69 @@ const router = govukPrototypeKit.requests.setupRouter()
 const dateFormat1 = { day: 'numeric', month: 'long', year: 'numeric' }
 const { popName, ppName, lastUpdatedDate } = require('./config.json')
 const popFirstName = popName.trim().split(/\s+/)[0]
+const createGoalAreas = [
+    { value: 'Accommodation', slug: 'accommodation', suggestions: 'accommodation' },
+    { value: 'Alcohol use', slug: 'alcohol', suggestions: 'alcohol' },
+    { value: 'Drug use', slug: 'drugs', suggestions: 'drugs' },
+    { value: 'Employment and education', slug: 'employment', suggestions: 'employment-education' },
+    { value: 'Finance', slug: 'finance', suggestions: 'finance' },
+    { value: 'Health and wellbeing', slug: 'health', suggestions: 'health-wellbeing' },
+    { value: 'Personal relationships and community', slug: 'relationships', suggestions: 'relationships' },
+    { value: 'Thinking, behaviours and attitudes', slug: 'thinking', suggestions: 'thinking' }
+]
+const createGoalAreaItems = createGoalAreas.map(area => ({ value: area.value, text: area.value }))
+const createUpdateStepsPath = /^\/(?<version>v3)\/(?<scenario>create)\/goal\/(?<goalId>[^/]+)\/update-steps\/?$/i
+
+function goalDetailsLocals(goalArea, formValues) {
+    return {
+        areaOfNeed: goalArea.value,
+        goalSuggestions: goalArea.suggestions,
+        goalFormValues: formValues,
+        relatedNeedAreaItems: createGoalAreaItems
+            .filter(area => area.value !== goalArea.value)
+            .map(area => ({
+                ...area,
+                checked: Array.isArray(formValues.relatedNeedAreas) &&
+                    formValues.relatedNeedAreas.includes(area.value)
+            }))
+    }
+}
 
 function scenarioPaths(route) {
-    const paths = [route, route.replace('/:version', '/splan9/:scenarioMode(create|update)')]
+    const nestedRoute = route.replace('/:version', '/:version/:scenario/:scenarioMode')
+    const nestedPattern = nestedRoute.split('/').map(segment => {
+        if (segment === ':scenarioMode') return '(?<scenarioMode>create|update)'
+        if (segment.startsWith(':')) return `(?<${segment.slice(1)}>[^/]+)`
+        return segment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    }).join('/')
+    const paths = [
+        route,
+        route.replace('/:version', '/:version/:scenario'),
+        new RegExp(`^${nestedPattern}/?$`, 'i')
+    ]
     if (/\/plan-overview(?:-(?:later|achieved|removed))?$/.test(route)) {
-        return [...paths, ...paths.map(scenarioPath => `${scenarioPath}.html`)]
+        return [
+            ...paths,
+            `${paths[0]}.html`,
+            `${paths[1]}.html`,
+            new RegExp(`^${nestedPattern}\\.html/?$`, 'i')
+        ]
     }
     return paths
 }
 
-router.param('scenarioMode', (req, res, next, scenarioMode) => {
-    req.params.version = `splan9/${scenarioMode}`
-    next()
-})
+function scenarioRouteBase(req) {
+    return `/${[req.params.version, req.params.scenario, req.params.scenarioMode].filter(Boolean).join('/')}`
+}
 
 function renderScenarioPage(req, res, page, locals) {
-    let template = `${req.params.version}/${page}.html`
-    const fallback = `MVP-update/${page}.html`
-    if (req.params.version === 'postNRO'
+    const templateDirectory = [req.params.version, req.params.scenario, req.params.scenarioMode]
+        .filter(Boolean)
+        .join('/')
+    let template = `${templateDirectory}/${page}.html`
+    const fallback = `v3/update/${page}.html`
+    if (req.params.version === 'v3'
+        && !req.params.scenario
         && !fs.existsSync(path.join(__dirname, 'views', template))
         && fs.existsSync(path.join(__dirname, 'views', fallback))) {
         template = fallback
@@ -39,7 +84,7 @@ function renderScenarioPage(req, res, page, locals) {
  * This is the name of the design revision
  * Make sure this matches the root folder of your designs!
  */
-var DESIGN_VERSION="postNRO"
+var DESIGN_VERSION="v3"
 
 /**
  * Here we add routes to the application,
@@ -61,21 +106,48 @@ var DESIGN_VERSION="postNRO"
  * Let's set up a place to store our goal objects
  */
 router.use((req, res, next) => {
+    if (/^\/MVP-(create|update)(?:\/|$)/.test(req.path)) {
+        return res.redirect(307, req.originalUrl.replace(/^\/MVP-(create|update)/, '/v3/$1'))
+    }
     if (/^\/postNRO-agree(?:\/|$)/.test(req.path)) {
-        return res.redirect(307, req.originalUrl.replace(/^\/postNRO-agree/, '/postNRO'))
+        return res.redirect(307, req.originalUrl.replace(/^\/postNRO-agree/, '/v3'))
+    }
+    if (/^\/postNRO(?:\/|$)/.test(req.path)) {
+        return res.redirect(307, req.originalUrl.replace(/^\/postNRO/, '/v3'))
     }
     if (/^\/splan9-(create|update)(?:\/|$)/.test(req.path)) {
-        return res.redirect(307, req.originalUrl.replace(/^\/splan9-(create|update)/, '/splan9/$1'))
+        return res.redirect(307, req.originalUrl.replace(/^\/splan9-(create|update)/, '/v2/scenario-9/$1'))
+    }
+    const legacyScenario = req.path.match(/^\/splan([2-9])?(?:\/(.*))?$/)
+    if (legacyScenario) {
+        const scenarioNumber = Number(legacyScenario[1] || 1)
+        const version = scenarioNumber === 9 ? 'v2' : 'v1'
+        const defaultPage = { 1: 'objectiveFirst', 2: 'task-main' }[scenarioNumber] || 'index'
+        const scenarioPage = legacyScenario[2]?.replace(/^\/+|\/+$/g, '') || defaultPage
+        const queryIndex = req.originalUrl.indexOf('?')
+        const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex)
+        return res.redirect(307, `/${version}/scenario-${scenarioNumber}/${scenarioPage}${query}`)
     }
     res.locals.popName = popName
     res.locals.popFirstName = popFirstName
     res.locals.ppName = ppName
     res.locals.lastUpdatedDate = lastUpdatedDate
     const scenarioSegments = req.path.split('/').filter(Boolean)
-    const nestedScenario = scenarioSegments[0] === 'splan9' && ['create', 'update'].includes(scenarioSegments[1])
-    res.locals.scenarioBasePath = `/${scenarioSegments.slice(0, nestedScenario ? 2 : 1).join('/')}`
+    const versionedScenario = /^v[12]$/.test(scenarioSegments[0])
+        && /^scenario-\d+$/.test(scenarioSegments[1] || '')
+    const nestedScenario = versionedScenario
+        && scenarioSegments[1] === 'scenario-9'
+        && ['create', 'update'].includes(scenarioSegments[2])
+    const legacyNestedScenario = scenarioSegments[0] === 'splan9'
+        && ['create', 'update'].includes(scenarioSegments[1])
+    const nestedCurrentPrototype = scenarioSegments[0] === 'v3'
+        && ['create', 'update'].includes(scenarioSegments[1])
+    const scenarioBaseLength = versionedScenario
+        ? (nestedScenario ? 3 : 2)
+        : (legacyNestedScenario || nestedCurrentPrototype ? 2 : 1)
+    res.locals.scenarioBasePath = `/${scenarioSegments.slice(0, scenarioBaseLength).join('/')}`
     res.locals.showPlanInformationAlerts = req.method === 'GET'
-        && /^\/postNRO\/plan-overview(?:-(?:later|achieved|removed))?(?:\.html)?\/?$/.test(req.path)
+        && /^\/v3\/plan-overview(?:-(?:later|achieved|removed))?(?:\.html)?\/?$/.test(req.path)
     if (req.method === 'GET' && ['true', 'false'].includes(req.query.showExampleGoals)) {
         const showExampleGoals = req.query.showExampleGoals === 'true'
         if (req.session.showExampleGoals !== showExampleGoals || !req.session.data.goals) {
@@ -86,10 +158,12 @@ router.use((req, res, next) => {
         }
     }
     res.locals.showExampleGoals = req.session.showExampleGoals === true
-    if (scenarioSegments[0] === 'postNRO' && req.query.supervisionPackageChanged === 'true') {
+    const isV3MainFlow = scenarioSegments[0] === 'v3'
+        && !['create', 'update'].includes(scenarioSegments[1])
+    if (isV3MainFlow && req.query.supervisionPackageChanged === 'true') {
         req.session.data.postNroSupervisionPackageChanged = true
     }
-    res.locals.supervisionPackageChanged = scenarioSegments[0] === 'postNRO'
+    res.locals.supervisionPackageChanged = isV3MainFlow
         && req.session.data.postNroSupervisionPackageChanged === true
     /**
      * Let's make sure we haven't already set up our goals array.
@@ -274,18 +348,17 @@ router.get(scenarioPaths('/:version/create-data'), function (req, res) {
     req.session.showExampleGoals = true
     delete req.session.postNroPlanJustConfirmed
     loadExampleGoals(req.session.data)
-    return res.redirect(`/${req.params.version}/plan-overview`)
+    return res.redirect(`${scenarioRouteBase(req)}/plan-overview`)
 })
 
 
 /**
- * Here's a super simple route that just renders the
- * views/splan6/index.html page.
+ * Render the current version's plan confirmation page.
  */
-router.get('/postNRO/confirm-plan', (req, res) => {
+router.get('/v3/confirm-plan', (req, res) => {
     const activeGoals = req.session.data.goals.filter(goal => goal.status === 'ACTIVE')
     if (!activeGoals.length) {
-        return res.status(400).render('postNRO/plan-overview.html', {
+        return res.status(400).render('v3/plan-overview.html', {
             ACTIVE_GOALS: activeGoals,
             FUTURE_GOALS: req.session.data.goals.filter(goal => goal.status === 'FUTURE'),
             ACHIEVED_GOALS: req.session.data.goals.filter(goal => goal.status === 'ACHIEVED'),
@@ -293,22 +366,67 @@ router.get('/postNRO/confirm-plan', (req, res) => {
             confirmationGoalsError: 'To confirm the plan, create a goal to work on now'
         })
     }
-    return res.render('postNRO/confirm-plan.html')
+    return res.render('v3/confirm-plan.html')
 })
 
-router.get(['/postNRO', '/postNRO/index', '/postNRO/index.html'], (req, res) => {
+router.get(['/v3', '/v3/index', '/v3/index.html'], (req, res) => {
     const queryIndex = req.originalUrl.indexOf('?')
     const query = queryIndex === -1 ? '' : req.originalUrl.slice(queryIndex)
-    return res.redirect(`/postNRO/plan-overview${query}`)
+    return res.redirect(`/v3/plan-overview${query}`)
 })
 
 router.get(scenarioPaths('/:version/index'), function (req, res) {
     return renderScenarioPage(req, res, "index")
 })
 
+router.get('/v3/create/new-goal', (req, res) => {
+    const goalFields = [
+        'area-of-need', 'needArea', 'goalObjective', 'hasRelatedNeed',
+        'relatedNeedAreas', 'isActiveGoal', 'date', 'datePicker', 'action'
+    ]
+    for (const key of Object.keys(req.session.data)) {
+        if (goalFields.includes(key) || /^(?:who|step|when|step-status-)\d+$/.test(key)) {
+            delete req.session.data[key]
+        }
+    }
+    return res.redirect('/v3/create/create-goal')
+})
+
+router.get(['/v3/create/create-goal', '/v3/create/create-goal.html'], (req, res) => {
+    return res.render('v3/create/create-goal.html', {
+        areaOfNeedItems: createGoalAreaItems
+    })
+})
+
+router.post('/v3/create/area-of-need', (req, res) => {
+    const areaOfNeed = req.body['area-of-need']
+    if (!createGoalAreas.some(area => area.value === areaOfNeed)) {
+        return res.status(400).render('v3/create/create-goal.html', {
+            areaOfNeedItems: createGoalAreaItems,
+            areaOfNeedError: 'Select an area of need'
+        })
+    }
+    req.session.data['area-of-need'] = areaOfNeed
+    return res.redirect('/v3/create/goal-details')
+})
+
+router.get(['/v3/create/goal-details', '/v3/create/goal-details.html'], (req, res) => {
+    const goalArea = createGoalAreas.find(area => area.value === req.session.data['area-of-need'])
+    if (!goalArea) return res.redirect('/v3/create/create-goal')
+
+    return res.render('v3/create/goal-details.html', goalDetailsLocals(goalArea, req.session.data))
+})
+
+router.get('/v3/create/create-goal-:area', (req, res, next) => {
+    const goalArea = createGoalAreas.find(area => area.slug === req.params.area.replace(/\.html$/, ''))
+    if (!goalArea) return next()
+
+    req.session.data['area-of-need'] = goalArea.value
+    return res.redirect('/v3/create/goal-details')
+})
+
 /**
- * Another super simple route that just renders the
- * views/splan6/create-goal.html page.
+ * Render create-goal pages for the versioned prototype flows.
  */
 router.get(scenarioPaths('/:version/create-goal'), function (req, res) {
     return renderScenarioPage(req, res, 'create-goal')
@@ -393,17 +511,17 @@ router.post(scenarioPaths('/:version/create-goal'), function (req, res) {
      * If they didn't select 'Add steps', redirect them to the plan overview page
      */
     if(req.body.action === 'add-steps') {
-        return res.redirect(`/${req.params.version}/goal/${goalData.id}/add-steps`)
+        return res.redirect(`${scenarioRouteBase(req)}/goal/${goalData.id}/add-steps`)
     }
 
-    return res.redirect(`/${req.params.version}/plan-overview`)
+    return res.redirect(`${scenarioRouteBase(req)}/plan-overview`)
 })
 
 /**
  * Here we set up the add steps route, we're being a bit fancy here and using
  * a path variable, :goalId, to add steps to a specific goal
  */
-router.get(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) => {
+router.get([...scenarioPaths(`/:version/goal/:goalId/add-steps`), createUpdateStepsPath], (req, res, next) => {
     /** We can access that path variable like so */
     const goalId = req.params.goalId
 
@@ -412,13 +530,22 @@ router.get(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) =
      * Note: We remove -1 from the goalId as arrays in Javascript are 0 indexed (start at 0)
      */
     const goalData = req.session.data.goals[goalId - 1]
+    if (scenarioRouteBase(req) === '/v3/create' && !goalData) return res.sendStatus(404)
+    const editingSteps = req.path.endsWith('/update-steps')
 
     /**
      * Finally we pass that goal data to the view, so that we can use it in our page!
      * We can now access all of our relevant goal data through {{ GOAL_DATA }} in our HTML/template
      */
     return renderScenarioPage(req, res, "add-steps", {
-        GOAL_DATA: goalData
+        GOAL_DATA: goalData,
+        editingSteps,
+        stepRows: editingSteps && goalData.steps.length ? goalData.steps.map((step, index) => ({
+            index,
+            who: step.who,
+            step: step.step,
+            stepStatus: step.stepStatus ?? 'not-started'
+        })) : undefined
     })
 })
 
@@ -426,10 +553,47 @@ router.get(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) =
  * Add a post route for receiving the steps, which can then be added to the goal with
  * the id that matches :goalId in the URL.
  */
-router.post(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) => {
+router.post([...scenarioPaths(`/:version/goal/:goalId/add-steps`), createUpdateStepsPath], (req, res, next) => {
     /** We access that path variable and goal again */
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
+    if (scenarioRouteBase(req) === '/v3/create' && !goalData) return res.sendStatus(404)
+    const editingSteps = req.path.endsWith('/update-steps')
+
+    if (scenarioRouteBase(req) === '/v3/create') {
+        const rowIndices = [...new Set(Object.keys(req.body).flatMap(key => {
+            const match = key.match(/^(?:who|step|step-status-)(\d+)$/)
+            return match ? [match[1]] : []
+        }))]
+        if (rowIndices.length === 0) rowIndices.push('0')
+
+        const stepRows = rowIndices.map(index => ({
+            index,
+            who: typeof req.body[`who${index}`] === 'string' ? req.body[`who${index}`] : '',
+            step: typeof req.body[`step${index}`] === 'string' ? req.body[`step${index}`] : '',
+            stepStatus: req.body[`step-status-${index}`] ?? 'not-started'
+        }))
+        const stepErrors = []
+        stepRows.forEach((row, position) => {
+            if (!row.who.trim()) {
+                row.whoError = 'Select who will do this'
+                stepErrors.push({ text: `Select who will do step ${position + 1}`, href: `#who${row.index}` })
+            }
+            if (!row.step.trim()) {
+                row.stepError = 'Enter details for this step'
+                stepErrors.push({ text: `Enter details for step ${position + 1}`, href: `#step${row.index}` })
+            }
+        })
+
+        if (stepErrors.length) {
+            return renderScenarioPage(req, res.status(400), 'add-steps', {
+                GOAL_DATA: goalData,
+                editingSteps,
+                stepRows,
+                stepErrors
+            })
+        }
+    }
 
     /**
      * When we add steps, the req.body looks like
@@ -440,16 +604,23 @@ router.post(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) 
      * }
      * with each additional step adding an extra 3 fields, and incrementing their
      * appended number. We want to break these easier to use for our other pages, so we
-     * clean them up
+     * clean them up. Row numbers can have gaps after removal, so match fields
+     * using their submitted suffix rather than their position.
      */
     const steps = Object.keys(req.body)
         .filter(key => key.startsWith('who'))
-        .map((key, index) => ({
-            id: index + 1,
-            who: req.body[`who${index}`],
-            step: req.body[`step${index}`],
-            when: req.body[`when${index}`]
-        }));
+        .map((key, index) => {
+            const rowIndex = key.slice('who'.length)
+            return {
+                id: index + 1,
+                who: req.body[key],
+                step: req.body[`step${rowIndex}`],
+                when: req.body[`when${rowIndex}`],
+                ...(scenarioRouteBase(req) === '/v3/create' ? {
+                    stepStatus: req.body[`step-status-${rowIndex}`] ?? 'not-started'
+                } : {})
+            }
+        });
     /**
      * Now our step data is shaped like
      * [
@@ -470,16 +641,22 @@ router.post(scenarioPaths(`/:version/goal/:goalId/add-steps`), (req, res, next) 
      * And we can easily add all those steps into our goal's steps array,
      * and then re-save the goal.
      */
-    goalData.steps.push(...steps)
+    if (editingSteps) {
+        goalData.steps = steps
+    } else {
+        goalData.steps.push(...steps)
+    }
     req.session.data.goals[goalId - 1] = goalData
 
     /** Now lets redirect the user to the summary page */
-    return res.redirect(`/${req.params.version}/plan-overview`)
+    return res.redirect(editingSteps
+        ? `${scenarioRouteBase(req)}/goal/${goalId}/update-goal`
+        : `${scenarioRouteBase(req)}/plan-overview`)
 })
 
-router.post('/postNRO/plan-overview', (req, res) => {
+router.post('/v3/plan-overview', (req, res) => {
     if (!['yes-agree', 'no-agree', 'no-answer'].includes(req.body.contact)) {
-        return res.status(400).render('postNRO/confirm-plan.html', {
+        return res.status(400).render('v3/confirm-plan.html', {
             contactError: 'Select whether you have shared the plan',
             formValues: req.body
         })
@@ -491,7 +668,7 @@ router.post('/postNRO/plan-overview', (req, res) => {
     }
     const selectedNotes = noteFields[req.body.contact]
     if (typeof req.body[selectedNotes.name] !== 'string' || !req.body[selectedNotes.name].trim()) {
-        return res.status(400).render('postNRO/confirm-plan.html', {
+        return res.status(400).render('v3/confirm-plan.html', {
             notesError: req.body.contact === 'no-answer'
                 ? `Explain why you have not shared the plan with ${popFirstName}`
                 : `Enter notes including ${popFirstName}'s views`,
@@ -521,12 +698,12 @@ router.post('/postNRO/plan-overview', (req, res) => {
         req.session.postNroPlanJustConfirmed = true
         delete req.session.data.postNroSupervisionPackageChanged
     }
-    return res.redirect('/postNRO/plan-overview')
+    return res.redirect('/v3/plan-overview')
 })
 
 router.get(scenarioPaths(`/:version/plan-overview`), (req, res, next) => {
     let planJustConfirmed = false
-    if (req.params.version === 'postNRO') {
+    if (req.params.version === 'v3' && !req.params.scenario) {
         planJustConfirmed = req.session.postNroPlanJustConfirmed === true
         delete req.session.postNroPlanJustConfirmed
     }
@@ -614,7 +791,7 @@ router.post(scenarioPaths(`/:version/record-progress`), (req, res, next) => {
 
     req.session.data.notes.push(note)
 
-    return res.redirect(`/${req.params.version}/progress`)
+    return res.redirect(`${scenarioRouteBase(req)}/progress`)
 })
 
 router.get(scenarioPaths(`/:version/goal/:goalId/remove-goal`), (req, res, next) => {
@@ -648,7 +825,7 @@ router.post(scenarioPaths(`/:version/goal/:goalId/remove-goal`), (req, res, next
 
     req.session.data.notes.push(note)
 
-    return res.redirect(`/${req.params.version}/plan-overview-removed`)
+    return res.redirect(`${scenarioRouteBase(req)}/plan-overview-removed`)
 })
 
 router.get(scenarioPaths(`/:version/goal/:goalId/update-goal`), (req, res, next) => {
@@ -721,20 +898,39 @@ router.post(scenarioPaths(`/:version/goal/:goalId/update-goal`), (req, res, next
 
     switch (goal.status) {
         case 'FUTURE':
-            return res.redirect(`/${req.params.version}/plan-overview-later`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-later`)
         case 'REMOVED':
-            return res.redirect(`/${req.params.version}/plan-overview-removed`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-removed`)
         case 'ACHIEVED':
-            return res.redirect(`/${req.params.version}/plan-overview-achieved`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-achieved`)
         default:
         case 'ACTIVE':
-            return res.redirect(`/${req.params.version}/plan-overview`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview`)
     }
 })
 
 router.get(scenarioPaths(`/:version/goal/:goalId/update-goal-details`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
+
+    if (scenarioRouteBase(req) === '/v3/create') {
+        if (!goalData) return res.sendStatus(404)
+        const goalArea = createGoalAreas.find(area => area.value === goalData.needArea)
+        if (!goalArea) return next(new Error(`Unknown goal area of need: ${goalData.needArea}`))
+        const presetDates = ['by 8 October 2024', 'by 8 January 2025', 'by 8 July 2025']
+        const hasPresetDate = presetDates.includes(goalData.date)
+        return renderScenarioPage(req, res, 'update-goal-details', {
+            GOAL_DATA: goalData,
+            ...goalDetailsLocals(goalArea, {
+                goalObjective: goalData.goalObjective,
+                relatedNeedAreas: goalData.relatedNeedAreas,
+                hasRelatedNeed: goalData.relatedNeedAreas.length ? 'Yes' : 'No',
+                isActiveGoal: goalData.status === 'ACTIVE' ? 'Yes' : 'No',
+                date: hasPresetDate ? goalData.date : (goalData.date ? 'custom' : ''),
+                datePicker: !hasPresetDate && goalData.date ? goalData.date.replace(/^by /, '') : ''
+            })
+        })
+    }
 
     return renderScenarioPage(req, res, "update-goal-details", {
         GOAL_DATA: goalData
@@ -744,23 +940,25 @@ router.get(scenarioPaths(`/:version/goal/:goalId/update-goal-details`), (req, re
 router.post(scenarioPaths(`/:version/goal/:goalId/update-goal-details`), (req, res, next) => {
     const goalId = req.params.goalId
     const goalData = req.session.data.goals[goalId - 1]
+    if (scenarioRouteBase(req) === '/v3/create' && !goalData) return res.sendStatus(404)
 
     goalData.goalObjective = req.body.goalObjective
-    goalData.relatedNeedAreas = Array.isArray(req.body.relatedNeedAreas) ?
+    goalData.relatedNeedAreas = (scenarioRouteBase(req) !== '/v3/create' || req.body.hasRelatedNeed === 'Yes') &&
+        Array.isArray(req.body.relatedNeedAreas) ?
         req.body.relatedNeedAreas.filter(areaOfNeed => areaOfNeed !== "_unchecked") : []
     goalData.status = req.body.isActiveGoal === 'Yes' ? 'ACTIVE' : 'FUTURE'
     goalData.date = req.body.date === 'custom' ? `by ${req.body.datePicker}` : req.body.date
 
     switch (goalData.status) {
         case 'FUTURE':
-            return res.redirect(`/${req.params.version}/plan-overview-later`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-later`)
         case 'REMOVED':
-            return res.redirect(`/${req.params.version}/plan-overview-removed`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-removed`)
         case 'ACHIEVED':
-            return res.redirect(`/${req.params.version}/plan-overview-achieved`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-achieved`)
         default:
         case 'ACTIVE':
-            return res.redirect(`/${req.params.version}/plan-overview`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview`)
     }
 })
 
@@ -793,7 +991,7 @@ router.post(scenarioPaths(`/:version/goal/:goalId/achieve-goal`), (req, res, nex
 
     req.session.data.notes.push(note)
 
-    return res.redirect(`/${req.params.version}/plan-overview-achieved`)
+    return res.redirect(`${scenarioRouteBase(req)}/plan-overview-achieved`)
 })
 
 router.get(scenarioPaths(`/:version/goal/:goalId/readd-goal`), (req, res, next) => {
@@ -814,23 +1012,50 @@ router.post(scenarioPaths(`/:version/goal/:goalId/readd-goal`), (req, res, next)
 
     switch (goal.status) {
         case 'FUTURE':
-            return res.redirect(`/${req.params.version}/plan-overview-later`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-later`)
         case 'REMOVED':
-            return res.redirect(`/${req.params.version}/plan-overview-removed`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-removed`)
         case 'ACHIEVED':
-            return res.redirect(`/${req.params.version}/plan-overview-achieved`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview-achieved`)
         default:
         case 'ACTIVE':
-            return res.redirect(`/${req.params.version}/plan-overview`)
+            return res.redirect(`${scenarioRouteBase(req)}/plan-overview`)
     }
 })
 
 router.get(scenarioPaths('/:version/:page'), (req, res, next) => {
-    if (req.params.version !== 'postNRO') return next()
+    if (['v1', 'v2'].includes(req.params.version) && req.params.scenario) {
+        const scenarioNumber = Number(req.params.scenario.replace(/^scenario-/, ''))
+        const isValidScenario = req.params.version === 'v1'
+            ? scenarioNumber >= 1 && scenarioNumber <= 8
+            : scenarioNumber === 9
+        const page = req.params.page.replace(/\.html$/, '')
+        if (!isValidScenario || !/^[\w -]+$/.test(page)) return next()
+
+        const template = path.join(
+            __dirname,
+            'views',
+            req.params.version,
+            req.params.scenario,
+            req.params.scenarioMode || '',
+            `${page}.html`
+        )
+        if (!fs.existsSync(template)) return next()
+        return renderScenarioPage(req, res, page)
+    }
+    if (req.params.version !== 'v3') return next()
     const page = req.params.page.replace(/\.html$/, '')
     if (!/^[\w-]+$/.test(page)) return next()
-    const template = path.join(__dirname, 'views', req.params.version, `${page}.html`)
-    const fallback = path.join(__dirname, 'views', 'MVP-update', `${page}.html`)
-    if (fs.existsSync(template) || !fs.existsSync(fallback)) return next()
+    const template = path.join(
+        __dirname,
+        'views',
+        req.params.version,
+        req.params.scenario || '',
+        req.params.scenarioMode || '',
+        `${page}.html`
+    )
+    const fallback = path.join(__dirname, 'views', 'v3', 'update', `${page}.html`)
+    if (fs.existsSync(template)) return renderScenarioPage(req, res, page)
+    if (req.params.scenario || !fs.existsSync(fallback)) return next()
     return renderScenarioPage(req, res, page)
 })

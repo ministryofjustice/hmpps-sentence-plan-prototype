@@ -1023,6 +1023,69 @@ margin-bottom: 20px;
 	 }
 }
 
+.app-step-textarea {
+	field-sizing: content;
+}
+
+.app-step-fields {
+	@include govuk-media-query($from: tablet) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+		grid-template-rows: auto auto;
+
+		&::after {
+			display: none;
+		}
+
+		.app-step-field {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: span 2;
+			width: auto;
+			min-width: 0;
+
+			> .govuk-form-group {
+				display: grid;
+				grid-template-rows: subgrid;
+				grid-row: span 2;
+				min-width: 0;
+
+				// A clearfix becomes an overlapping grid item in a subgrid.
+				&::after {
+					display: none;
+				}
+			}
+		}
+
+		.govuk-select {
+			width: 100%;
+			min-width: 0;
+		}
+
+		.govuk-error-message {
+			grid-row: 1;
+		}
+
+		.govuk-select,
+		.govuk-textarea,
+		.app-step-status {
+			grid-row: 2;
+			align-self: start;
+		}
+	}
+}
+
+.app-step-status {
+	display: flex;
+	align-items: center;
+	gap: govuk-spacing(2);
+
+	.govuk-form-group {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
 #toggleDiv {
 	display: none;
 }

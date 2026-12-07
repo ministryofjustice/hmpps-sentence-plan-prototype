@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block main %}
-{% include "../includes/primary-nav-plan.html" %}
+{% include "../../includes/primary-nav-plan.html" %}
 {{ super() }}
 {% endblock %}
 
@@ -17,7 +17,7 @@
     <!-- plan header start -->
     <div class="plan-header">
       <!-- profile start -->
-      {% include "../includes/profile.html" %}
+      {% include "../../includes/profile.html" %}
       <!-- profile end -->
 
       <!-- h1 and button row start -->
@@ -26,12 +26,12 @@
             <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ popFirstName }}'s plan</h1>
         </div>
             <div class="moj-button-menu">
-              <div class="moj-button-menu__wrapper">          
+              <div class="moj-button-menu__wrapper">
                 <a href="#" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
                   Return to OASys
                 </a>
-                
-                <a href="{{ scenarioBasePath }}/create-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+
+                <a href="{{ scenarioBasePath }}/new-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
                   Create goal
                 </a>
 
@@ -112,9 +112,9 @@
                   </span>
                 </summary>
                 <div class="govuk-details__text">
-                  
-               
-              
+
+
+
               <table class="govuk-table">
                 <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
@@ -131,7 +131,7 @@
                 {% endfor %}
                 </tbody>
               </table>
-              
+
             </div>
           </details>
               {% else %}
@@ -141,11 +141,11 @@
                 <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-goal">
                   Add steps<span class="govuk-visually-hidden"> for {{ goal.goalObjective }}</span>
                 </a>
-              </p> 
+              </p>
             </div>
               {% endif %}
             </div>
-            
+
             <p class="govuk-body-s" style="padding-left: 20px; color: #505a5f;">
               Area of need: {{ goal.needArea }}<br>
               {% if goal.relatedNeedAreas.length > 0 %}
@@ -160,5 +160,5 @@
   </div>
 </div>
 
-{% include "../includes/print-js.html" %}  
+{% include "../../includes/print-js.html" %}
 {% endblock %}

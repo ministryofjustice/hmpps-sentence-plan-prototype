@@ -78,7 +78,7 @@ https://prototype-kit.service.gov.uk/docs/how-to-use-layouts
     {% block beforeContent %}
       {{ super() }}
       {% set showSupervisionChangeAlert = showPlanInformationAlerts and supervisionPackageChanged and data.postNroPlanConfirmed == "true" %}
-      {% set showUnsharedPlanAlert = showPlanInformationAlerts and scenarioBasePath == "/postNRO" and data.postNroPlanConfirmed == "true" and data.postNroPlanConfirmationHistory[0].contact == "no-answer" %}
+      {% set showUnsharedPlanAlert = showPlanInformationAlerts and scenarioBasePath == "/v3" and data.postNroPlanConfirmed == "true" and data.postNroPlanConfirmationHistory[0].contact == "no-answer" %}
       {% if planJustConfirmed or showSupervisionChangeAlert or showUnsharedPlanAlert %}
         <div class="app-plan-alerts">
           {% from "moj/components/banner/macro.njk" import mojBanner %}

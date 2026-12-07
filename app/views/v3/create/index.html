@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block main %}
-  {% include "../includes/primary-nav-plan.html" %}
+  {% include "../../includes/primary-nav-plan.html" %}
   {{ super() }}
 {% endblock %}
 
@@ -18,7 +18,7 @@
       <!-- plan header start -->
       <div class="plan-header">
         <!-- profile start -->
-        {% include "../includes/profile.html" %}
+        {% include "../../includes/profile.html" %}
         <!-- profile end -->
 
         <!-- h1 and button row start -->
@@ -32,7 +32,7 @@
                     Return to OASys
                   </a>
                   
-                  <a href="{{ scenarioBasePath }}/create-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+                  <a href="{{ scenarioBasePath }}/new-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
                     Create goal
                   </a>
 
@@ -62,7 +62,7 @@
         {% if not ACTIVE_GOALS %}
           <p>{{ popFirstName }} does not have any goals to work on now. You can either:</p>
           <ul class="govuk-list govuk-list--bullet">
-            <li><a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/create-goal">create a goal with {{ popFirstName }}</a></li>
+            <li><a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/new-goal">create a goal with {{ popFirstName }}</a></li>
             <li><a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/about">view information from {{ popFirstName }}'s assessment</a></li>
           </ul>
             
@@ -88,17 +88,17 @@
               <h2 class="govuk-summary-card__title">{{ goal.goalObjective }}</h2>
               <ul class="govuk-summary-card__actions">
                 <li class="govuk-summary-card__action">
-                  <a class="govuk-link govuk-link--no-visited-state" href="#">
+                  <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-goal">
                     Change goal<span class="govuk-visually-hidden"> {{ goal.goalObjective }}</span>
                   </a>
                 </li>
                 <li class="govuk-summary-card__action" style="padding-left: 10px;">
-                  <a class="govuk-link govuk-link--no-visited-state" href="#">
+                  <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/update-steps">
                     Add or change steps<span class="govuk-visually-hidden"> for {{ goal.goalObjective }}</span>
                   </a>
                 </li>
                 <li class="govuk-summary-card__action">
-                  <a class="govuk-link govuk-link--no-visited-state" href="#">
+                  <a class="govuk-link govuk-link--no-visited-state" href="{{ scenarioBasePath }}/goal/{{ goal.id }}/remove-goal">
                     Remove goal<span class="govuk-visually-hidden"> {{ goal.goalObjective }}</span>
                   </a>
                 </li>
@@ -199,5 +199,5 @@
     </div>
   </div>
 
-  {% include "../includes/print-js.html" %}
+  {% include "../../includes/print-js.html" %}
 {% endblock %}

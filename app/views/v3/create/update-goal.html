@@ -5,12 +5,12 @@
 {% endblock %}
 
 {% block main %}
-{% include "../includes/primary-nav.html" %}
+{% include "../../includes/primary-nav.html" %}
 {{ super() }}
 {% endblock %}
 
 {% block content %}
-{% include "../includes/profile-banner.html" %}
+{% include "../../includes/profile-banner.html" %}
 <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
 <form class="form" method="post">
 <div class="govuk-grid-row">
@@ -90,7 +90,7 @@
         </div>
 
         <p>
-            <a href="{{ scenarioBasePath }}/update-steps" class="govuk-link govuk-link--no-visited-state">Add or change steps</a>
+            <a href="{{ scenarioBasePath }}/goal/{{ GOAL_DATA.id }}/update-steps" class="govuk-link govuk-link--no-visited-state">Add or change steps</a>
         </p>
         <br>
 

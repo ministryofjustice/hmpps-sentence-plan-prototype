@@ -5,12 +5,12 @@
 {% endblock %}
 
 {% block main %}
-{% include "../includes/primary-nav.html" %}
+{% include "../../includes/primary-nav.html" %}
 {{ super() }}
 {% endblock %}
 
 {% block content %}
-{% include "../includes/profile-banner.html" %}
+{% include "../../includes/profile-banner.html" %}
 <a href="{{ scenarioBasePath }}/plan-overview" class="govuk-back-link">Back</a>
 <form class="form" method="post">
 <div class="govuk-grid-row">
@@ -97,11 +97,11 @@
                 <div class="govuk-grid-column-two-thirds">
                     {% set hintHtml %}
                         {% if GOAL_DATA.needArea == "Thinking, behaviours and attitudes" %}
-                            {% include "../includes/info-from-assessment-thinking.html" %}
+                            {% include "../../includes/info-from-assessment-thinking.html" %}
                         {% elif GOAL_DATA.needArea == "Finance" %}
-                            {% include "../includes/info-from-assessment-finance.html" %}
+                            {% include "../../includes/info-from-assessment-finance.html" %}
                         {% else %}
-                            {% include "../includes/info-from-assessment.html" %}
+                            {% include "../../includes/info-from-assessment.html" %}
                         {% endif %}
                         <div id="more-detail-hint" class="govuk-hint" style="margin-top: -20px">
                             For example, how {{ popFirstName }} feels about their progress, any strengths or protective factors they have developed, or any support they need.

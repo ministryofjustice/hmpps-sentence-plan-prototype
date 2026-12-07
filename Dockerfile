@@ -1,4 +1,4 @@
-FROM node:20.12-bookworm-slim as base
+FROM node:24-bookworm-slim as base
 
 ENV NODE_ENV=production
 

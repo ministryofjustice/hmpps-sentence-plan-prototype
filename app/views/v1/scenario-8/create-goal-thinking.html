@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block main %}
-    {% include "../includes/primary-nav.html" %}
+    {% include "../../includes/primary-nav.html" %}
     {{ super() }}
     <script src="/public/javascripts/auto.js"></script>
     <script src="/public/javascripts/datepicker.js"></script>
@@ -13,7 +13,7 @@
 {% endblock %}
 
 {% block content %}
-    {% include "../includes/profile-banner.html" %}
+    {% include "../../includes/profile-banner.html" %}
     <a href="{{ scenarioBasePath }}/index" class="govuk-back-link">Back</a>
 
     <div class="govuk-grid-row">
@@ -57,7 +57,7 @@
                 Create a goal with {{ popFirstName }}
             </h1>
 
-            {% include "../includes/info-from-assessment-thinking.html" %}
+            {% include "../../includes/info-from-assessment-thinking.html" %}
 
             <form method="post" action="{{ scenarioBasePath }}/create-goal">
                 <input hidden name="needArea" value="Thinking, behaviours and attitudes">
@@ -141,7 +141,7 @@
 
                 <div id="toggleDiv" aria-hidden="true">
                     {% set dateHtml %}
-                        {%- from "../includes/datepicker.html" import hmppsDatePicker -%}
+                        {%- from "../../includes/datepicker.html" import hmppsDatePicker -%}
                         {{ hmppsDatePicker({
                             id: "datePicker",
                             name: "datePicker",

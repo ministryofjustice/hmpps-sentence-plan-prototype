@@ -12,6 +12,7 @@ window.onload = function() {
         element: document.querySelector('#goalObjective'),
         id: 'goalObjective', // To match it to the existing <label>.
         name: 'goalObjective',
+        defaultValue: document.querySelector('#goalObjective').dataset.defaultValue || '',
         source: goal,
         displayMenu: 'overlay',
         minLength: 3,

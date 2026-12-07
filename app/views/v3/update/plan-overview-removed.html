@@ -6,7 +6,7 @@
 {% endblock %}
 
 {% block main %}
-  {% include "../includes/primary-nav-plan.html" %}
+  {% include "../../includes/primary-nav-plan.html" %}
   {{ super() }}
 {% endblock %}
 
@@ -16,7 +16,7 @@
     <!-- plan header start -->
     <div class="plan-header">
       <!-- profile start -->
-      {% include "../includes/profile.html" %}
+      {% include "../../includes/profile.html" %}
       <!-- profile end -->
 
       <!-- h1 and button row start -->
@@ -30,7 +30,7 @@
                   Return to OASys
                 </a>
                 
-                <a href="{{ scenarioBasePath }}/create-goal" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
+                <a href="{{ scenarioBasePath }}/{{ 'new-goal' if scenarioBasePath == '/v3/create' else 'create-goal' }}" role="button" draggable="false" class="govuk-button moj-button-menu__item govuk-button--secondary govuk-!-display-none-print" data-module="govuk-button">
                   Create goal
                 </a>
               </div>

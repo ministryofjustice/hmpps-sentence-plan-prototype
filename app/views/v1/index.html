@@ -1,0 +1,25 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Version 1" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <span class="govuk-caption-l">{{ serviceName }}</span>
+      <h1 class="govuk-heading-l">Version 1</h1>
+      <p class="govuk-body">Scenarios 1 to 8, grouped into the first version of the prototype.</p>
+
+      <h2 class="govuk-heading-m">Scenarios</h2>
+      <ul class="govuk-list govuk-list--bullet">
+        <li><a href="/v1/scenario-1/objectiveFirst" class="govuk-link">Scenario 1: Record an objective</a></li>
+        <li><a href="/v1/scenario-2/task-main" class="govuk-link">Scenario 2: Objectives and actions</a></li>
+        <li><a href="/v1/scenario-3/index" class="govuk-link">Scenario 3</a></li>
+        <li><a href="/v1/scenario-4/index" class="govuk-link">Scenario 4: Goals and steps</a></li>
+        <li><a href="/v1/scenario-5/index" class="govuk-link">Scenario 5: Goals and steps</a></li>
+        <li><a href="/v1/scenario-6/index" class="govuk-link">Scenario 6: Create a plan and About page</a></li>
+        <li><a href="/v1/scenario-7/create-data" class="govuk-link">Scenario 7: Update a plan</a></li>
+        <li><a href="/v1/scenario-8/create-data" class="govuk-link">Scenario 8: Update a plan without plan progress features</a></li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}
